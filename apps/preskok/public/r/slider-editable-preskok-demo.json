@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-editable-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/slider.json",
+    "https://ui-three-mu.vercel.app/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/slider-editable-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { Label } from \"@/components/ui/preskok-ui/field\"\nimport {\n  Slider,\n  SliderFill,\n  SliderInput,\n  SliderThumb,\n  SliderTrack,\n} from \"@/components/ui/preskok-ui/slider\"\n\nexport default function SliderEditablePreskokDemo() {\n  return (\n    <div className=\"grid w-md max-w-full gap-8\">\n      <Slider\n        defaultValue={0.35}\n        maxValue={1}\n        step={0.01}\n        formatOptions={{ style: \"percent\" }}\n      >\n        <div className=\"flex items-center justify-between gap-3\">\n          <Label>Down payment</Label>\n          <SliderInput />\n        </div>\n        <SliderTrack />\n      </Slider>\n\n      <Slider\n        defaultValue={[8000, 24000]}\n        minValue={0}\n        maxValue={60000}\n        step={500}\n        formatOptions={{\n          style: \"currency\",\n          currency: \"EUR\",\n          maximumFractionDigits: 0,\n        }}\n      >\n        <div className=\"flex items-center justify-between gap-3\">\n          <Label>Price range</Label>\n          <div className=\"flex items-center gap-2 text-muted-foreground\">\n            <SliderInput\n              index={0}\n              aria-label=\"Minimum price\"\n              className=\"w-24\"\n            />\n            <span aria-hidden>–</span>\n            <SliderInput\n              index={1}\n              aria-label=\"Maximum price\"\n              className=\"w-24\"\n            />\n          </div>\n        </div>\n        <SliderTrack>\n          <SliderFill />\n          <SliderThumb index={0} aria-label=\"Minimum price\" />\n          <SliderThumb index={1} aria-label=\"Maximum price\" />\n        </SliderTrack>\n      </Slider>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

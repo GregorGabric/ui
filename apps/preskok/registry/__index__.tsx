@@ -486,7 +486,7 @@ import * as React from "react"
   },
   "slider": {
     name: "slider",
-    description: "A range slider component with tooltip and inline output options",
+    description: "A range slider with inline output and editable number inputs",
     type: "registry:ui",
     registryDependencies: ["primitive"],
     files: [{
@@ -838,6 +838,24 @@ import * as React from "react"
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/preskok/ui/preskok-ui/tabs.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "wizard": {
+    name: "wizard",
+    description: "A multi-step flow with a step list, panels and previous/next buttons",
+    type: "registry:ui",
+    registryDependencies: ["primitive","button","progress-list"],
+    files: [{
+      path: "registry/preskok/ui/preskok-ui/wizard.tsx",
+      type: "registry:ui",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/ui/preskok-ui/wizard.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
       return { default: mod.default || mod[exportName] }
     }),
@@ -1382,6 +1400,24 @@ import * as React from "react"
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/preskok/ui/preskok-ui/progress-bar.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "progress-list": {
+    name: "progress-list",
+    description: "A read-only list of the steps in a multi-step process, showing which are done",
+    type: "registry:ui",
+    registryDependencies: ["primitive"],
+    files: [{
+      path: "registry/preskok/ui/preskok-ui/progress-list.tsx",
+      type: "registry:ui",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/ui/preskok-ui/progress-list.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
       return { default: mod.default || mod[exportName] }
     }),
@@ -5018,6 +5054,168 @@ import * as React from "react"
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/preskok/examples/preskok-auth-button-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "progress-list-preskok-demo": {
+    name: "progress-list-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["progress-list"],
+    files: [{
+      path: "registry/preskok/examples/progress-list-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/progress-list-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "progress-list-vertical-preskok-demo": {
+    name: "progress-list-vertical-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["progress-list"],
+    files: [{
+      path: "registry/preskok/examples/progress-list-vertical-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/progress-list-vertical-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "wizard-preskok-demo": {
+    name: "wizard-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["wizard","button","input","field","text-field"],
+    files: [{
+      path: "registry/preskok/examples/wizard-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/wizard-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "wizard-vertical-preskok-demo": {
+    name: "wizard-vertical-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["wizard","button","input","field","text-field"],
+    files: [{
+      path: "registry/preskok/examples/wizard-vertical-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/wizard-vertical-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "slider-editable-preskok-demo": {
+    name: "slider-editable-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["slider","field"],
+    files: [{
+      path: "registry/preskok/examples/slider-editable-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/slider-editable-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "grid-list-drag-handle-preskok-demo": {
+    name: "grid-list-drag-handle-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["grid-list","switch"],
+    files: [{
+      path: "registry/preskok/examples/grid-list-drag-handle-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/grid-list-drag-handle-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "tree-drag-handle-preskok-demo": {
+    name: "tree-drag-handle-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["tree"],
+    files: [{
+      path: "registry/preskok/examples/tree-drag-handle-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/tree-drag-handle-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "table-drag-handle-demo": {
+    name: "table-drag-handle-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["table"],
+    files: [{
+      path: "registry/preskok/examples/table-drag-handle-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/table-drag-handle-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "modal-restore-focus-preskok-demo": {
+    name: "modal-restore-focus-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["modal","button"],
+    files: [{
+      path: "registry/preskok/examples/modal-restore-focus-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/modal-restore-focus-preskok-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
       return { default: mod.default || mod[exportName] }
     }),

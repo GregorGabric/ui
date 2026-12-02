@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-list-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/progress-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/progress-list-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  ProgressList,\n  ProgressListItem,\n} from \"@/components/ui/preskok-ui/progress-list\"\n\nexport default function ProgressListPreskokDemo() {\n  return (\n    <div className=\"w-2xl max-w-full\">\n      <ProgressList aria-label=\"Vehicle import\" selectedKey=\"inspection\">\n        <ProgressListItem id=\"upload\">Upload</ProgressListItem>\n        <ProgressListItem id=\"inspection\">Inspection</ProgressListItem>\n        <ProgressListItem id=\"pricing\">Pricing</ProgressListItem>\n        <ProgressListItem id=\"publish\">Publish</ProgressListItem>\n      </ProgressList>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

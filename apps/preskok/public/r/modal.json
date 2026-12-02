@@ -3,7 +3,7 @@
   "name": "modal",
   "description": "A modal dialog component with overlay and blur effects",
   "dependencies": [
-    "react-aria-components",
+    "react-aria-components@^1.23.0",
     "cn@^0.2.4"
   ],
   "registryDependencies": [

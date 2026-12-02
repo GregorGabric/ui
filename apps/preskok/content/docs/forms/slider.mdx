@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: A range slider component with tooltip and inline output options.
+description: A slider for single values and ranges, with inline output and editable number inputs.
 ---
 
 import { CodeTabs } from "@/components/code-tabs"
@@ -11,6 +11,18 @@ import { ComponentSource } from "@/components/component-source"
   name="slider-demo"
   description="Slider with tooltip and output."
 />
+
+## Editable value
+
+<ComponentPreview
+  name="slider-editable-preskok-demo"
+  description="Sliders whose values can also be typed into number inputs."
+/>
+
+Place a `SliderInput` inside the `Slider` to let people type an exact value. It fills the
+NumberField slot for its thumb (`index={0}` by default, `index={1}` for the upper thumb of a range),
+so it shares the slider's range, step and `formatOptions`. A typed value moves the thumb when it is committed with Enter or on blur, and dragging updates the
+field.
 
 ## Installation
 

@@ -16,14 +16,14 @@ import { ComponentSource } from "@/components/component-source"
 
 <ComponentPreview name="table-demo-sort" description="Table with sorting." />
 
-# Resizable table
+## Resizable table
 
 <ComponentPreview
   name="table-demo-resizable"
   description="Table with resize functionality."
 />
 
-# Drag and drop table
+## Drag and drop table
 
 <ComponentPreview
   name="table-demo-drag"
@@ -41,6 +41,17 @@ Set `keyboardNavigationBehavior="tab"` when cells contain interactive controls.
 This keeps arrow keys and text input inside the control while
 
 <kbd>Tab</kbd> moves through each focusable cell.
+
+## Drag from a handle
+
+<ComponentPreview
+  name="table-drag-handle-demo"
+  description="Rows reorder from the grip only, so cell text stays selectable."
+/>
+
+Pass `pointerDragSource: "handle"` to `useDragAndDrop` to limit pointer dragging to the grip column.
+Rows also accept `onFocus`, `onBlur` and `onFocusChange`, and type-ahead cycles through rows that
+start with the same letter.
 
 ## Installation
 

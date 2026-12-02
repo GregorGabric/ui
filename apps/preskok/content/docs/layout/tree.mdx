@@ -12,6 +12,23 @@ import { ComponentSource } from "@/components/component-source"
   description="Tree with nested items and multiple selection."
 />
 
+## Descriptions and drag handles
+
+<ComponentPreview
+  name="tree-drag-handle-preskok-demo"
+  description="Tree with file sizes as descriptions, reordered from the drag handle."
+/>
+
+`TreeDescription` renders secondary text in the item's `description` slot, which screen readers read
+together with the label. Pass `dragHandle` to `TreeContent` to show a drag handle on draggable
+items, and `pointerDragSource: "handle"` to `useDragAndDrop` so pointer dragging starts only from
+the handle.
+The rest of the row keeps its usual behaviour, such as selection or row actions when they are
+configured, and the chevron still expands folders.
+
+Items also accept `onFocus`, `onBlur` and `onFocusChange`. A `TreeItem` with `hasChildItems` can be
+expanded before its children load, which is useful for lazy loading.
+
 ## Installation
 
 <CodeTabs>
@@ -50,9 +67,26 @@ Copy and paste the following code into your project.
 ## Usage
 
 ```tsx
-import { Tree } from "@/components/ui/preskok-ui/tree"
+import {
+  Tree,
+  TreeContent,
+  TreeDescription,
+  TreeItem,
+} from "@/components/ui/preskok-ui/tree"
 
 export function TreeDemo() {
-  return <Tree nodes={[]} />
+  return (
+    <Tree aria-label="Files" defaultExpandedKeys={["documents"]}>
+      <TreeItem id="documents" textValue="Documents">
+        <TreeContent>Documents</TreeContent>
+        <TreeItem id="report" textValue="Report.pdf">
+          <TreeContent>
+            Report.pdf
+            <TreeDescription>214 KB</TreeDescription>
+          </TreeContent>
+        </TreeItem>
+      </TreeItem>
+    </Tree>
+  )
 }
 ```

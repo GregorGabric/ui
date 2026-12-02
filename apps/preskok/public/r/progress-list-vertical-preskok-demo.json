@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-list-vertical-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/progress-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/progress-list-vertical-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  ProgressList,\n  ProgressListItem,\n} from \"@/components/ui/preskok-ui/progress-list\"\n\nconst steps = [\n  { id: \"ordered\", label: \"Order placed\", description: \"Mon, 30 Nov · 09:12\" },\n  {\n    id: \"paid\",\n    label: \"Payment confirmed\",\n    description: \"Mon, 30 Nov · 09:14\",\n  },\n  {\n    id: \"transport\",\n    label: \"In transport\",\n    description: \"Truck LJ-482 · ETA Thu\",\n  },\n  { id: \"delivered\", label: \"Delivered\", description: \"Awaiting handover\" },\n]\n\nexport default function ProgressListVerticalPreskokDemo() {\n  return (\n    <ProgressList\n      aria-label=\"Order status\"\n      orientation=\"vertical\"\n      selectedKey=\"transport\"\n      items={steps}\n      className=\"w-full max-w-xs\"\n    >\n      {(step) => (\n        <ProgressListItem id={step.id} description={step.description}>\n          {step.label}\n        </ProgressListItem>\n      )}\n    </ProgressList>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -3,6 +3,7 @@
   "pages": [
     "toast",
     "progress-bar",
+    "progress-list",
     "progress-circle",
     "meter",
     "loader",

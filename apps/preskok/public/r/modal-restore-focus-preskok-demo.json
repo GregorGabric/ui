@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "modal-restore-focus-preskok-demo",
+  "dependencies": [
+    "react-aria-components@^1.23.0"
+  ],
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/modal.json",
+    "https://ui-three-mu.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/modal-restore-focus-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { useRef, useState } from \"react\"\n\nimport { Button } from \"@/components/ui/preskok-ui/button\"\nimport {\n  Modal,\n  ModalClose,\n  ModalContent,\n  ModalDescription,\n  ModalFooter,\n  ModalHeader,\n  ModalTitle,\n} from \"@/components/ui/preskok-ui/modal\"\n\ninterface Draft {\n  id: number\n  name: string\n}\n\nexport default function ModalRestoreFocusPreskokDemo() {\n  const [drafts, setDrafts] = useState<Draft[]>([\n    { id: 1, name: \"Golf 1.6 TDI\" },\n    { id: 2, name: \"Octavia 2.0 TDI\" },\n  ])\n\n  const nextIdRef = useRef(3)\n  const newDraftRef = useRef<HTMLButtonElement>(null)\n\n  function addDraft() {\n    const id = nextIdRef.current\n    nextIdRef.current += 1\n    setDrafts((items) => [...items, { id, name: `Draft ${id}` }])\n  }\n\n  function deleteDraft(id: number) {\n    setDrafts((items) => items.filter((item) => item.id !== id))\n  }\n\n  return (\n    <div className=\"grid w-sm max-w-full gap-3\">\n      <ul className=\"divide-y rounded-lg border text-sm/6\">\n        {drafts.map((draft) => (\n          <li\n            key={draft.id}\n            className=\"flex items-center justify-between gap-3 px-3 py-2\"\n          >\n            {draft.name}\n            <Modal>\n              <Button\n                intent=\"plain\"\n                size=\"sm\"\n                aria-label={`Delete ${draft.name}`}\n              >\n                Delete\n              </Button>\n              {/* On cancel, focus returns to this row's Delete button. After a delete that\n                  button is gone (defaultTarget is null), so focus moves to New draft. */}\n              <ModalContent\n                role=\"alertdialog\"\n                size=\"sm\"\n                restoreFocus={({ defaultTarget }) =>\n                  defaultTarget ?? newDraftRef.current\n                }\n              >\n                {({ close }) => (\n                  <>\n                    <ModalHeader>\n                      <ModalTitle>Delete draft?</ModalTitle>\n                      <ModalDescription>\n                        {draft.name} will be removed from your drafts.\n                      </ModalDescription>\n                    </ModalHeader>\n                    <ModalFooter>\n                      <ModalClose>Cancel</ModalClose>\n                      <Button\n                        intent=\"danger\"\n                        onPress={() => {\n                          close()\n                          deleteDraft(draft.id)\n                        }}\n                      >\n                        Delete\n                      </Button>\n                    </ModalFooter>\n                  </>\n                )}\n              </ModalContent>\n            </Modal>\n          </li>\n        ))}\n        {drafts.length === 0 && (\n          <li className=\"px-3 py-2 text-muted-foreground\">No drafts</li>\n        )}\n      </ul>\n      <Button ref={newDraftRef} intent=\"outline\" onPress={addDraft}>\n        New draft\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

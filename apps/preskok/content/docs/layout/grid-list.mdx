@@ -40,6 +40,20 @@ Pass `dragAndDropHooks` from `useDragAndDrop` to let people drag rows into a new
   description="Grid list rows reordered by dragging."
 />
 
+## Drag from a handle
+
+<ComponentPreview
+  name="grid-list-drag-handle-preskok-demo"
+  description="Reorder rows from the drag handle while switches and text stay usable."
+/>
+
+By default, pressing anywhere on a draggable item starts a drag. With
+`useDragAndDrop({ pointerDragSource: "handle" })` only the handle starts a pointer drag, so text can
+be selected and controls inside the row work normally. Keyboard and screen reader dragging go
+through the same handle.
+
+Items also accept `onFocus`, `onBlur` and `onFocusChange`.
+
 ## Installation
 
 ```bash

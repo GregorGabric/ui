@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-drag-handle-demo",
+  "dependencies": [
+    "react-aria-components@^1.23.0"
+  ],
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/table-drag-handle-demo.tsx",
+      "content": "\"use client\"\n\nimport { useDragAndDrop } from \"react-aria-components/useDragAndDrop\"\nimport { useListData } from \"react-aria-components/useListData\"\n\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableColumn,\n  TableHeader,\n  TableRow,\n} from \"@/components/ui/preskok-ui/table\"\n\nexport default function TableDragHandleDemo() {\n  const list = useListData({\n    initialItems: [\n      {\n        id: 1,\n        vin: \"WVWZZZ1KZ6W000001\",\n        model: \"Golf 1.6 TDI\",\n        price: \"€9,400\",\n      },\n      {\n        id: 2,\n        vin: \"VF1RFB00X55000002\",\n        model: \"Mégane 1.5 dCi\",\n        price: \"€7,900\",\n      },\n      {\n        id: 3,\n        vin: \"TMBJJ7NE8J0000003\",\n        model: \"Octavia 2.0 TDI\",\n        price: \"€14,200\",\n      },\n      {\n        id: 4,\n        vin: \"WBA8E9C50GK000004\",\n        model: \"320d Touring\",\n        price: \"€18,600\",\n      },\n    ],\n  })\n\n  const { dragAndDropHooks } = useDragAndDrop({\n    // Rows only start dragging from the grip, so VINs can be selected and copied.\n    pointerDragSource: \"handle\",\n    getItems: (keys) =>\n      [...keys].map((key) => ({\n        \"text/plain\": list.getItem(key)?.vin ?? \"\",\n      })),\n    onReorder(e) {\n      if (e.target.dropPosition === \"before\") {\n        list.moveBefore(e.target.key, e.keys)\n      } else if (e.target.dropPosition === \"after\") {\n        list.moveAfter(e.target.key, e.keys)\n      }\n    },\n  })\n\n  return (\n    <div className=\"w-full max-w-3xl overflow-hidden rounded-xl border bg-background p-4 shadow-sm\">\n      <Table aria-label=\"Auction lot order\" dragAndDropHooks={dragAndDropHooks}>\n        <TableHeader>\n          <TableColumn isRowHeader>Model</TableColumn>\n          <TableColumn>VIN</TableColumn>\n          <TableColumn>Reserve</TableColumn>\n        </TableHeader>\n        <TableBody items={list.items}>\n          {(item) => (\n            <TableRow id={item.id}>\n              <TableCell>{item.model}</TableCell>\n              <TableCell className=\"font-mono text-xs select-text\">\n                {item.vin}\n              </TableCell>\n              <TableCell className=\"tabular-nums\">{item.price}</TableCell>\n            </TableRow>\n          )}\n        </TableBody>\n      </Table>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wizard-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/wizard.json",
+    "https://ui-three-mu.vercel.app/r/button.json",
+    "https://ui-three-mu.vercel.app/r/input.json",
+    "https://ui-three-mu.vercel.app/r/field.json",
+    "https://ui-three-mu.vercel.app/r/text-field.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/wizard-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { Button } from \"@/components/ui/preskok-ui/button\"\nimport { Label } from \"@/components/ui/preskok-ui/field\"\nimport { Input } from \"@/components/ui/preskok-ui/input\"\nimport { TextField } from \"@/components/ui/preskok-ui/text-field\"\nimport {\n  Wizard,\n  WizardButtons,\n  WizardPanel,\n  WizardPanels,\n  WizardStep,\n  WizardStepList,\n} from \"@/components/ui/preskok-ui/wizard\"\n\nexport default function WizardPreskokDemo() {\n  // Inactive panels unmount, so field values live above the wizard to survive going back.\n  const [vin, setVin] = useState(\"\")\n  const [mileage, setMileage] = useState(\"\")\n  const [price, setPrice] = useState(\"\")\n  const [isPublished, setPublished] = useState(false)\n\n  return (\n    <Wizard className=\"w-2xl max-w-full\">\n      <WizardStepList aria-label=\"New listing\">\n        <WizardStep id=\"vehicle\">Vehicle</WizardStep>\n        <WizardStep id=\"photos\">Photos</WizardStep>\n        <WizardStep id=\"price\">Price</WizardStep>\n        <WizardStep id=\"review\">Review</WizardStep>\n      </WizardStepList>\n      <WizardPanels className=\"min-h-24\">\n        <WizardPanel id=\"vehicle\">\n          <div className=\"grid gap-4 sm:grid-cols-2\">\n            <TextField value={vin} onChange={setVin}>\n              <Label>VIN</Label>\n              <Input placeholder=\"WVWZZZ1KZ6W000001\" />\n            </TextField>\n            <TextField value={mileage} onChange={setMileage}>\n              <Label>Mileage (km)</Label>\n              <Input inputMode=\"numeric\" placeholder=\"84 000\" />\n            </TextField>\n          </div>\n        </WizardPanel>\n        <WizardPanel id=\"photos\">\n          <p className=\"text-muted-foreground\">\n            Add at least six photos: front, rear, both sides, interior and\n            odometer.\n          </p>\n        </WizardPanel>\n        <WizardPanel id=\"price\">\n          <TextField value={price} onChange={setPrice} className=\"max-w-xs\">\n            <Label>Asking price (EUR)</Label>\n            <Input inputMode=\"decimal\" placeholder=\"12 400\" />\n          </TextField>\n        </WizardPanel>\n        <WizardPanel id=\"review\">\n          <dl className=\"grid grid-cols-[auto_1fr] gap-x-6 gap-y-1\">\n            <dt className=\"text-muted-foreground\">VIN</dt>\n            <dd>{vin || \"—\"}</dd>\n            <dt className=\"text-muted-foreground\">Mileage</dt>\n            <dd>{mileage ? `${mileage} km` : \"—\"}</dd>\n            <dt className=\"text-muted-foreground\">Price</dt>\n            <dd>{price ? `€${price}` : \"—\"}</dd>\n          </dl>\n        </WizardPanel>\n      </WizardPanels>\n      <WizardButtons\n        finish={\n          <Button onPress={() => setPublished(true)}>Publish listing</Button>\n        }\n      />\n      <p aria-live=\"polite\" className=\"text-sm/6 text-muted-foreground\">\n        {isPublished && \"Listing published to dealers.\"}\n      </p>\n    </Wizard>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

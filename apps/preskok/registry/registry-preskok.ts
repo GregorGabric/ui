@@ -349,9 +349,8 @@ export const preskokUi: Registry["items"] = [
   {
     name: "slider",
     type: "registry:ui",
-    description:
-      "A range slider component with tooltip and inline output options",
-    dependencies: ["react-aria-components", "cn@^0.2.4"],
+    description: "A range slider with inline output and editable number inputs",
+    dependencies: ["react-aria-components@^1.23.0", "cn@^0.2.4"],
     registryDependencies: ["primitive"],
     files: [
       {
@@ -447,7 +446,7 @@ export const preskokUi: Registry["items"] = [
     name: "modal",
     type: "registry:ui",
     description: "A modal dialog component with overlay and blur effects",
-    dependencies: ["react-aria-components", "cn@^0.2.4"],
+    dependencies: ["react-aria-components@^1.23.0", "cn@^0.2.4"],
     registryDependencies: ["dialog", "primitive"],
     files: [
       {
@@ -627,7 +626,7 @@ export const preskokUi: Registry["items"] = [
     name: "grid-list",
     type: "registry:ui",
     description: "A grid list component for displaying items in a grid layout",
-    dependencies: ["react-aria-components", "cn@^0.2.4"],
+    dependencies: ["react-aria-components@^1.23.0", "cn@^0.2.4"],
     registryDependencies: ["checkbox", "primitive"],
     files: [
       {
@@ -650,10 +649,32 @@ export const preskokUi: Registry["items"] = [
     ],
   },
   {
+    name: "wizard",
+    type: "registry:ui",
+    description:
+      "A multi-step flow with a step list, panels and previous/next buttons",
+    dependencies: [
+      "react-aria-components@^1.23.0",
+      "cn@^0.2.4",
+      "lucide-react",
+    ],
+    registryDependencies: ["primitive", "button", "progress-list"],
+    files: [
+      {
+        path: "ui/preskok-ui/wizard.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "tree",
     type: "registry:ui",
     description: "A tree component for hierarchical data display",
-    dependencies: ["lucide-react", "react-aria-components", "cn@^0.2.4"],
+    dependencies: [
+      "lucide-react",
+      "react-aria-components@^1.23.0",
+      "cn@^0.2.4",
+    ],
     registryDependencies: ["checkbox", "primitive"],
     files: [
       {
@@ -1194,6 +1215,24 @@ export const preskokUi: Registry["items"] = [
     ],
   },
   {
+    name: "progress-list",
+    type: "registry:ui",
+    description:
+      "A read-only list of the steps in a multi-step process, showing which are done",
+    dependencies: [
+      "react-aria-components@^1.23.0",
+      "cn@^0.2.4",
+      "lucide-react",
+    ],
+    registryDependencies: ["primitive"],
+    files: [
+      {
+        path: "ui/preskok-ui/progress-list.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
+  {
     name: "progress-circle",
     type: "registry:ui",
     description: "A circular progress component for showing completion status",
@@ -1617,7 +1656,11 @@ export const preskokUi: Registry["items"] = [
     type: "registry:ui",
     description:
       "A comprehensive table component with sorting, resizing, and selection",
-    dependencies: ["lucide-react", "react-aria-components", "cn@^0.2.4"],
+    dependencies: [
+      "lucide-react",
+      "react-aria-components@^1.23.0",
+      "cn@^0.2.4",
+    ],
     registryDependencies: ["checkbox", "primitive"],
     files: [
       {

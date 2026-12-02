@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-list-drag-handle-preskok-demo",
+  "dependencies": [
+    "react-aria-components@^1.23.0"
+  ],
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/grid-list.json",
+    "https://ui-three-mu.vercel.app/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/grid-list-drag-handle-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { useDragAndDrop } from \"react-aria-components/useDragAndDrop\"\nimport { useListData } from \"react-aria-components/useListData\"\n\nimport {\n  GridList,\n  GridListDescription,\n  GridListItem,\n  GridListLabel,\n  GridListSpacer,\n  GridListStart,\n} from \"@/components/ui/preskok-ui/grid-list\"\nimport { Switch } from \"@/components/ui/preskok-ui/switch\"\n\nconst channels = [\n  { id: \"email\", name: \"Email\", description: \"Daily digest at 08:00\" },\n  { id: \"sms\", name: \"SMS\", description: \"Only for won auctions\" },\n  { id: \"push\", name: \"Push\", description: \"New offers and outbids\" },\n  { id: \"slack\", name: \"Slack\", description: \"#sales-alerts\" },\n]\n\nexport default function GridListDragHandlePreskokDemo() {\n  const list = useListData({ initialItems: channels })\n\n  const { dragAndDropHooks } = useDragAndDrop({\n    // Pointer dragging starts only from the grip, so the rest of the row stays free\n    // for text selection and the switch. Keyboard and screen reader dragging still\n    // work through the same handle.\n    pointerDragSource: \"handle\",\n    getItems: (keys) =>\n      [...keys].map((key) => ({\n        \"text/plain\": list.getItem(key)?.name ?? \"\",\n      })),\n    onReorder(e) {\n      if (e.target.dropPosition === \"before\") {\n        list.moveBefore(e.target.key, e.keys)\n      } else if (e.target.dropPosition === \"after\") {\n        list.moveAfter(e.target.key, e.keys)\n      }\n    },\n  })\n\n  return (\n    <GridList\n      aria-label=\"Notification channels by priority\"\n      items={list.items}\n      dragAndDropHooks={dragAndDropHooks}\n      className=\"w-md max-w-full\"\n    >\n      {(item) => (\n        <GridListItem textValue={item.name}>\n          <GridListStart>\n            <div>\n              <GridListLabel className=\"select-text\">{item.name}</GridListLabel>\n              <GridListDescription className=\"select-text\">\n                {item.description}\n              </GridListDescription>\n            </div>\n          </GridListStart>\n          <GridListSpacer />\n          <Switch defaultSelected aria-label={`Enable ${item.name}`} />\n        </GridListItem>\n      )}\n    </GridList>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}
