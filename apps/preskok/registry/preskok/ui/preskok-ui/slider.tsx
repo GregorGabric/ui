@@ -2,6 +2,11 @@
 
 import { use } from "react"
 import { twMerge } from "cn"
+import { Input as PrimitiveInput } from "react-aria-components/Input"
+import {
+  NumberField as PrimitiveNumberField,
+  type NumberFieldProps,
+} from "react-aria-components/NumberField"
 import {
   Slider as PrimitiveSlider,
   SliderOutput as PrimitiveSliderOutput,
@@ -59,7 +64,8 @@ export function SliderThumb({
   return (
     <PrimitiveSliderThumb
       className={cx(
-        "border-foreground/10 top-[50%] left-[50%] size-[1.25rem] rounded-full border bg-white ring-black outline-hidden transition-[width,height]",
+        "border-foreground/10 top-[50%] left-[50%] size-[1.25rem] rounded-full border bg-white shadow-xs outline-hidden transition-[width,height,box-shadow]",
+        "focus-visible:ring-4 focus-visible:ring-ring/30 dragging:ring-4 dragging:ring-ring/20 disabled:shadow-none",
         className
       )}
       {...props}
@@ -132,9 +138,66 @@ export function SliderFill({
       {...props}
       style={getStyle()}
       className={twMerge(
-        "group-orientation-horizontal/top-0 bg-primary group-orientation-vertical/track:bottom-0 group-orientation-horizontal/track:h-full group-orientation-vertical/track:w-full pointer-events-none absolute rounded-full group-disabled/track:opacity-60",
+        "group-orientation-horizontal/track:top-0 bg-primary group-orientation-vertical/track:bottom-0 group-orientation-horizontal/track:h-full group-orientation-vertical/track:w-full pointer-events-none absolute rounded-full group-disabled/track:opacity-60",
         className
       )}
     />
+  )
+}
+
+interface SliderInputProps extends Omit<
+  NumberFieldProps,
+  | "minValue"
+  | "maxValue"
+  | "step"
+  | "formatOptions"
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "slot"
+  | "children"
+  | "isDisabled"
+  | "name"
+  | "form"
+> {
+  /**
+   * The thumb this field edits. Use `0` for a single-thumb slider and `0` / `1` for the
+   * minimum and maximum of a range slider.
+   */
+  index?: number
+  inputClassName?: string
+  ref?: React.Ref<HTMLDivElement>
+}
+
+export type { SliderInputProps }
+
+/**
+ * An editable value for a thumb. The parent `Slider` supplies the value, range, step,
+ * formatting and disabled state through the NumberField slot that matches `index`. A typed
+ * value moves the thumb when it is committed with Enter or on blur, and dragging the thumb
+ * updates the field.
+ */
+export function SliderInput({
+  index = 0,
+  className,
+  inputClassName,
+  ...props
+}: SliderInputProps) {
+  return (
+    <PrimitiveNumberField
+      data-slot="slider-input"
+      className={cx("w-16 shrink-0", className)}
+      {...props}
+      slot={String(index)}
+    >
+      <PrimitiveInput
+        className={twMerge(
+          "w-full rounded-md border border-input bg-transparent px-2 py-0.5 text-right text-sm/6 font-medium tabular-nums text-foreground",
+          "hover:border-muted-foreground/30 focus:border-ring/70 focus:ring-3 focus:ring-ring/20 focus:outline-hidden",
+          "invalid:border-destructive/70 disabled:opacity-50",
+          inputClassName
+        )}
+      />
+    </PrimitiveNumberField>
   )
 }

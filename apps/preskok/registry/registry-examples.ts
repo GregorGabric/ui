@@ -1867,4 +1867,152 @@ export const examples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "progress-list-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["progress-list", "card", "button"],
+    files: [
+      {
+        path: "examples/progress-list-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "progress-list-vertical-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["progress-list", "card", "button"],
+    files: [
+      {
+        path: "examples/progress-list-vertical-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "wizard-preskok-demo",
+    type: "registry:example",
+    registryDependencies: [
+      "wizard",
+      "button",
+      "card",
+      "checkbox",
+      "description-list",
+      "drop-zone",
+      "field",
+      "file-trigger",
+      "input",
+      "number-field",
+      "select",
+      "text-field",
+    ],
+    files: [
+      {
+        path: "examples/wizard-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "wizard-vertical-preskok-demo",
+    type: "registry:example",
+    registryDependencies: [
+      "wizard",
+      "button",
+      "card",
+      "checkbox",
+      "description-list",
+      "field",
+      "input",
+      "select",
+      "text-field",
+    ],
+    files: [
+      {
+        path: "examples/wizard-vertical-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-editable-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["slider", "card", "description-list", "field"],
+    files: [
+      {
+        path: "examples/slider-editable-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "grid-list-drag-handle-preskok-demo",
+    type: "registry:example",
+    dependencies: ["react-aria-components@^1.23.0"],
+    registryDependencies: ["grid-list", "switch", "card", "button"],
+    files: [
+      {
+        path: "examples/grid-list-drag-handle-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "tree-drag-handle-preskok-demo",
+    type: "registry:example",
+    dependencies: ["react-aria-components@^1.23.0", "lucide-react"],
+    registryDependencies: ["tree", "card", "button"],
+    files: [
+      {
+        path: "examples/tree-drag-handle-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "table-drag-handle-demo",
+    type: "registry:example",
+    dependencies: ["react-aria-components@^1.23.0"],
+    registryDependencies: ["table", "badge", "card", "button"],
+    files: [
+      {
+        path: "examples/table-drag-handle-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "modal-restore-focus-preskok-demo",
+    type: "registry:example",
+    dependencies: ["react-aria-components@^1.23.0"],
+    registryDependencies: ["modal", "button"],
+    files: [
+      {
+        path: "examples/modal-restore-focus-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "progress-list-compact-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["progress-list", "card"],
+    files: [
+      {
+        path: "examples/progress-list-compact-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "slider-editable-range-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["slider", "button", "card", "field"],
+    files: [
+      {
+        path: "examples/slider-editable-range-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

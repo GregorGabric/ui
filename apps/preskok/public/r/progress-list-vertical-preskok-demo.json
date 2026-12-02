@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-list-vertical-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/progress-list.json",
+    "https://ui-three-mu.vercel.app/r/card.json",
+    "https://ui-three-mu.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/progress-list-vertical-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { Button } from \"@/components/ui/preskok-ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardFooter,\n  CardHeader,\n} from \"@/components/ui/preskok-ui/card\"\nimport {\n  ProgressList,\n  ProgressListItem,\n} from \"@/components/ui/preskok-ui/progress-list\"\n\nconst events = [\n  {\n    id: \"booked\",\n    label: \"Transport booked\",\n    description: \"Mon, 30 Nov · 09:12 · Ljubljana\",\n  },\n  {\n    id: \"pickup\",\n    label: \"Picked up\",\n    description: \"Tue, 1 Dec · 14:40 · Graz, Autohaus Berger\",\n  },\n  {\n    id: \"border\",\n    label: \"Crossed the border\",\n    description: \"Tue, 1 Dec · 19:05 · Šentilj\",\n  },\n  {\n    id: \"hub\",\n    label: \"At the Ljubljana hub\",\n    description: \"Expected Wed, 2 Dec · 08:00\",\n  },\n  {\n    id: \"delivered\",\n    label: \"Delivered\",\n    description: \"Expected Wed, 2 Dec · by 16:00\",\n  },\n]\n\nexport default function ProgressListVerticalPreskokDemo() {\n  return (\n    <Card className=\"w-md max-w-full\">\n      <CardHeader\n        title=\"Shipment CM-48213\"\n        description=\"Carrier: Prevozi Kos · Truck LJ-482\"\n      />\n      <CardContent>\n        <ProgressList\n          aria-label=\"Shipment progress\"\n          orientation=\"vertical\"\n          selectedKey=\"border\"\n          items={events}\n        >\n          {(event) => (\n            <ProgressListItem description={event.description}>\n              {event.label}\n            </ProgressListItem>\n          )}\n        </ProgressList>\n      </CardContent>\n      <CardFooter className=\"gap-2\">\n        <Button intent=\"outline\" size=\"sm\">\n          Contact carrier\n        </Button>\n        <Button intent=\"plain\" size=\"sm\">\n          Download CMR\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

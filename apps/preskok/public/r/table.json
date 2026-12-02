@@ -4,7 +4,7 @@
   "description": "A comprehensive table component with sorting, resizing, and selection",
   "dependencies": [
     "lucide-react",
-    "react-aria-components",
+    "react-aria-components@^1.23.0",
     "cn@^0.2.4"
   ],
   "registryDependencies": [

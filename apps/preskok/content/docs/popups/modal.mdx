@@ -12,6 +12,20 @@ import { ComponentSource } from "@/components/component-source"
   description="Modal built on top of dialog primitives."
 />
 
+## Restoring focus
+
+<ComponentPreview
+  name="modal-restore-focus-preskok-demo"
+  description="Deleting a draft moves focus to the New draft button instead of the removed trigger."
+/>
+
+When a modal closes, focus goes back to the element that opened it. Use `restoreFocus` on
+`ModalContent` to send it somewhere else. Pass a ref to always focus that element, or a function that
+receives `{ modality, defaultTarget }` and returns the element to focus. `defaultTarget` may be
+`null` when the trigger is no longer on the page, so the example above returns
+`defaultTarget ?? newDraftRef.current`: Cancel goes back to the row's Delete button, and a delete
+moves focus to New draft. `PopoverContent` and `SheetContent` accept the same prop.
+
 ## Installation
 
 <CodeTabs>

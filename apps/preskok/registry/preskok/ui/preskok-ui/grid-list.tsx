@@ -221,7 +221,7 @@ const GridListItem = ({ className, children, ...props }: GridListItemProps) => {
             >
               <Button
                 slot="drag"
-                className="-m-0.5 rounded-sm p-0.5 text-muted-foreground outline-0 group-hover/drag:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-ring forced-colors:outline-[Highlight]"
+                className="-m-0.5 cursor-grab rounded-sm p-0.5 text-muted-foreground outline-0 group-hover/drag:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-ring forced-colors:outline-[Highlight]"
               >
                 <svg
                   data-slot="drag-icon"

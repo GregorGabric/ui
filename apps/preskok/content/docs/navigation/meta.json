@@ -5,6 +5,7 @@
     "navbar",
     "pagination",
     "tabs",
+    "wizard",
     "sidebar"
   ]
 }
