@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-list-compact-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/progress-list.json",
+    "https://ui-three-mu.vercel.app/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/progress-list-compact-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Card,\n  CardContent,\n  CardHeader,\n} from \"@/components/ui/preskok-ui/card\"\nimport {\n  ProgressList,\n  ProgressListItem,\n} from \"@/components/ui/preskok-ui/progress-list\"\n\nconst stages = [\n  { id: \"ordered\", label: \"Ordered\" },\n  { id: \"paid\", label: \"Paid\" },\n  { id: \"transport\", label: \"In transport\" },\n  { id: \"delivered\", label: \"Delivered\" },\n]\n\nconst orders = [\n  { id: \"CM-48213\", vehicle: \"Škoda Octavia Combi\", stage: \"transport\" },\n  { id: \"CM-48190\", vehicle: \"BMW 320d Touring\", stage: \"paid\" },\n  { id: \"CM-48177\", vehicle: \"Renault Mégane E-Tech\", stage: \"delivered\" },\n  { id: \"CM-48152\", vehicle: \"Volkswagen Golf 1.5 TSI\", stage: \"ordered\" },\n]\n\nexport default function ProgressListCompactPreskokDemo() {\n  return (\n    <Card className=\"w-xl max-w-full\">\n      <CardHeader title=\"Open orders\" description=\"4 vehicles this week\" />\n      <CardContent>\n        <ul className=\"divide-y\">\n          {orders.map((order) => {\n            const stage = stages.find((item) => item.id === order.stage)\n\n            return (\n              <li\n                key={order.id}\n                className=\"flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0\"\n              >\n                <div className=\"min-w-0\">\n                  <p className=\"truncate text-sm/6 font-medium\">\n                    {order.vehicle}\n                  </p>\n                  <p className=\"text-xs/5 text-muted-foreground\">\n                    {order.id} · {stage?.label}\n                  </p>\n                </div>\n                {/* Steps without visible text: aria-label names each step, and\n                    screen readers hear its status with it. */}\n                <ProgressList\n                  aria-label={`${order.id} status`}\n                  selectedKey={order.stage}\n                  className=\"w-auto shrink-0 gap-1.5 [--step-indicator-size:--spacing(6)] sm:gap-1.5\"\n                >\n                  {stages.map((item) => (\n                    <ProgressListItem\n                      key={item.id}\n                      id={item.id}\n                      aria-label={item.label}\n                      className=\"group-data-[orientation=horizontal]/steps:not-last:flex-none group-data-[orientation=horizontal]/steps:not-last:after:w-3 group-data-[orientation=horizontal]/steps:not-last:after:min-w-0 group-data-[orientation=horizontal]/steps:not-last:after:flex-none [&_svg]:size-3\"\n                    />\n                  ))}\n                </ProgressList>\n              </li>\n            )\n          })}\n        </ul>\n      </CardContent>\n    </Card>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

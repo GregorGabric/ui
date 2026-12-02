@@ -4886,7 +4886,9 @@
     {
       "name": "progress-list-preskok-demo",
       "registryDependencies": [
-        "https://ui-three-mu.vercel.app/r/progress-list.json"
+        "https://ui-three-mu.vercel.app/r/progress-list.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -4899,7 +4901,9 @@
     {
       "name": "progress-list-vertical-preskok-demo",
       "registryDependencies": [
-        "https://ui-three-mu.vercel.app/r/progress-list.json"
+        "https://ui-three-mu.vercel.app/r/progress-list.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -4914,8 +4918,15 @@
       "registryDependencies": [
         "https://ui-three-mu.vercel.app/r/wizard.json",
         "https://ui-three-mu.vercel.app/r/button.json",
-        "https://ui-three-mu.vercel.app/r/input.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/checkbox.json",
+        "https://ui-three-mu.vercel.app/r/description-list.json",
+        "https://ui-three-mu.vercel.app/r/drop-zone.json",
         "https://ui-three-mu.vercel.app/r/field.json",
+        "https://ui-three-mu.vercel.app/r/file-trigger.json",
+        "https://ui-three-mu.vercel.app/r/input.json",
+        "https://ui-three-mu.vercel.app/r/number-field.json",
+        "https://ui-three-mu.vercel.app/r/select.json",
         "https://ui-three-mu.vercel.app/r/text-field.json"
       ],
       "files": [
@@ -4931,8 +4942,12 @@
       "registryDependencies": [
         "https://ui-three-mu.vercel.app/r/wizard.json",
         "https://ui-three-mu.vercel.app/r/button.json",
-        "https://ui-three-mu.vercel.app/r/input.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/checkbox.json",
+        "https://ui-three-mu.vercel.app/r/description-list.json",
         "https://ui-three-mu.vercel.app/r/field.json",
+        "https://ui-three-mu.vercel.app/r/input.json",
+        "https://ui-three-mu.vercel.app/r/select.json",
         "https://ui-three-mu.vercel.app/r/text-field.json"
       ],
       "files": [
@@ -4947,6 +4962,8 @@
       "name": "slider-editable-preskok-demo",
       "registryDependencies": [
         "https://ui-three-mu.vercel.app/r/slider.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/description-list.json",
         "https://ui-three-mu.vercel.app/r/field.json"
       ],
       "files": [
@@ -4964,7 +4981,9 @@
       ],
       "registryDependencies": [
         "https://ui-three-mu.vercel.app/r/grid-list.json",
-        "https://ui-three-mu.vercel.app/r/switch.json"
+        "https://ui-three-mu.vercel.app/r/switch.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -4981,7 +5000,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui-three-mu.vercel.app/r/tree.json"
+        "https://ui-three-mu.vercel.app/r/tree.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -4997,7 +5018,10 @@
         "react-aria-components@^1.23.0"
       ],
       "registryDependencies": [
-        "https://ui-three-mu.vercel.app/r/table.json"
+        "https://ui-three-mu.vercel.app/r/table.json",
+        "https://ui-three-mu.vercel.app/r/badge.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/button.json"
       ],
       "files": [
         {
@@ -5019,6 +5043,36 @@
       "files": [
         {
           "path": "registry/preskok/examples/modal-restore-focus-preskok-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "progress-list-compact-preskok-demo",
+      "registryDependencies": [
+        "https://ui-three-mu.vercel.app/r/progress-list.json",
+        "https://ui-three-mu.vercel.app/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/preskok/examples/progress-list-compact-preskok-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "slider-editable-range-preskok-demo",
+      "registryDependencies": [
+        "https://ui-three-mu.vercel.app/r/slider.json",
+        "https://ui-three-mu.vercel.app/r/button.json",
+        "https://ui-three-mu.vercel.app/r/card.json",
+        "https://ui-three-mu.vercel.app/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/preskok/examples/slider-editable-range-preskok-demo.tsx",
           "type": "registry:example"
         }
       ],

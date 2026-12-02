@@ -9,7 +9,7 @@ import { ComponentSource } from "@/components/component-source"
 
 <ComponentPreview
   name="progress-list-preskok-demo"
-  description="Progress list with the second step current."
+  description="Order status in a card. The buttons simulate status updates."
 />
 
 Use a progress list to show where a process stands, for example an order or an import. It is not
@@ -24,6 +24,16 @@ interactive. When people need to move between steps, use a [Wizard](/navigation/
 
 Pass `orientation="vertical"` for timelines, and `description` on a `ProgressListItem` for
 secondary text like a timestamp.
+
+## Compact
+
+<ComponentPreview
+  name="progress-list-compact-preskok-demo"
+  description="Numbered steps without labels in a list of orders."
+/>
+
+Steps can drop their visible label. Give each one an `aria-label` so screen readers still hear the
+step name with its status, and shrink the indicator with `--step-indicator-size`.
 
 ## Installation
 

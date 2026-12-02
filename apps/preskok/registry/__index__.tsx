@@ -5064,7 +5064,7 @@ import * as React from "react"
     name: "progress-list-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["progress-list"],
+    registryDependencies: ["progress-list","card","button"],
     files: [{
       path: "registry/preskok/examples/progress-list-preskok-demo.tsx",
       type: "registry:example",
@@ -5082,7 +5082,7 @@ import * as React from "react"
     name: "progress-list-vertical-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["progress-list"],
+    registryDependencies: ["progress-list","card","button"],
     files: [{
       path: "registry/preskok/examples/progress-list-vertical-preskok-demo.tsx",
       type: "registry:example",
@@ -5100,7 +5100,7 @@ import * as React from "react"
     name: "wizard-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["wizard","button","input","field","text-field"],
+    registryDependencies: ["wizard","button","card","checkbox","description-list","drop-zone","field","file-trigger","input","number-field","select","text-field"],
     files: [{
       path: "registry/preskok/examples/wizard-preskok-demo.tsx",
       type: "registry:example",
@@ -5118,7 +5118,7 @@ import * as React from "react"
     name: "wizard-vertical-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["wizard","button","input","field","text-field"],
+    registryDependencies: ["wizard","button","card","checkbox","description-list","field","input","select","text-field"],
     files: [{
       path: "registry/preskok/examples/wizard-vertical-preskok-demo.tsx",
       type: "registry:example",
@@ -5136,7 +5136,7 @@ import * as React from "react"
     name: "slider-editable-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["slider","field"],
+    registryDependencies: ["slider","card","description-list","field"],
     files: [{
       path: "registry/preskok/examples/slider-editable-preskok-demo.tsx",
       type: "registry:example",
@@ -5154,7 +5154,7 @@ import * as React from "react"
     name: "grid-list-drag-handle-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["grid-list","switch"],
+    registryDependencies: ["grid-list","switch","card","button"],
     files: [{
       path: "registry/preskok/examples/grid-list-drag-handle-preskok-demo.tsx",
       type: "registry:example",
@@ -5172,7 +5172,7 @@ import * as React from "react"
     name: "tree-drag-handle-preskok-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["tree"],
+    registryDependencies: ["tree","card","button"],
     files: [{
       path: "registry/preskok/examples/tree-drag-handle-preskok-demo.tsx",
       type: "registry:example",
@@ -5190,7 +5190,7 @@ import * as React from "react"
     name: "table-drag-handle-demo",
     description: "",
     type: "registry:example",
-    registryDependencies: ["table"],
+    registryDependencies: ["table","badge","card","button"],
     files: [{
       path: "registry/preskok/examples/table-drag-handle-demo.tsx",
       type: "registry:example",
@@ -5216,6 +5216,42 @@ import * as React from "react"
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/preskok/examples/modal-restore-focus-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "progress-list-compact-preskok-demo": {
+    name: "progress-list-compact-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["progress-list","card"],
+    files: [{
+      path: "registry/preskok/examples/progress-list-compact-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/progress-list-compact-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "slider-editable-range-preskok-demo": {
+    name: "slider-editable-range-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["slider","button","card","field"],
+    files: [{
+      path: "registry/preskok/examples/slider-editable-range-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/slider-editable-range-preskok-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
       return { default: mod.default || mod[exportName] }
     }),

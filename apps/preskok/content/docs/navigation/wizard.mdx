@@ -9,7 +9,8 @@ import { ComponentSource } from "@/components/component-source"
 
 <ComponentPreview
   name="wizard-preskok-demo"
-  description="Wizard with four steps and a publish button on the last one."
+  previewClassName="max-h-none"
+  description="Listing flow with a validated vehicle step, photo upload, pricing and a review step with edit links."
 />
 
 A wizard moves people forward one step at a time and lets them go back to earlier steps. Going back
@@ -20,7 +21,8 @@ only show progress without navigation, use a [Progress List](/feedback/progress-
 
 <ComponentPreview
   name="wizard-vertical-preskok-demo"
-  description="Vertical wizard that unlocks each step once the previous one is filled in."
+  previewClassName="max-h-none"
+  description="Vertical dealer onboarding that unlocks each step once the previous one is valid."
 />
 
 Pass `completedKeys` to decide when a step is done, for example once its fields are valid. People
