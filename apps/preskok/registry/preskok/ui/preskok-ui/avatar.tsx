@@ -26,9 +26,10 @@ const Avatar = ({
       data-slot="avatar"
       {...props}
       className={twMerge(
-        // Initials sit on a neutral fill, which is edge enough on its own; only images get a
-        // hairline, so a light photo doesn't bleed into a light page (or dark into dark).
-        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 [--avatar-radius:20%] *:col-start-1 *:row-start-1",
+        // Initials sit on an opaque neutral fill (opaque so stacked avatars don't show through).
+        // Dark mode lifts the fill further from the page so its edge reads and the avatar
+        // doesn't look smaller than an image one. Images get their own hairline below.
+        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 dark:bg-[color-mix(in_oklab,var(--color-foreground)_22%,var(--color-background))] dark:text-foreground/85 [--avatar-radius:20%] *:col-start-1 *:row-start-1",
         size === "xs" && "size-5 *:size-5",
         size === "sm" && "size-6 *:size-6",
         size === "md" && "size-8 *:size-8",
