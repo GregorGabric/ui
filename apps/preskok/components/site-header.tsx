@@ -8,6 +8,7 @@ import { ModeSwitcher } from "@/components/mode-switcher"
 import { siteConfig } from "@/lib/config"
 import { source } from "@/lib/source"
 import { Separator } from "@/registry/preskok/ui/preskok-ui/separator"
+import { preskokUi } from "@/registry/registry-preskok"
 
 export function SiteHeader() {
   const pageTree = source.pageTree
@@ -30,7 +31,13 @@ export function SiteHeader() {
           <MainNav items={siteConfig.navItems} className="hidden lg:flex" />
           <div className="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
             <div className="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
-              <CommandMenu tree={pageTree} />
+              <CommandMenu
+                tree={pageTree}
+                componentNames={preskokUi.map((item) => item.name)}
+                pageTitles={Object.fromEntries(
+                  source.getPages().map((page) => [page.url, page.data.title])
+                )}
+              />
             </div>
 
             <Separator orientation="vertical" />

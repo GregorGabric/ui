@@ -13,6 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       theme={{ enabled: false }}
       search={{
         options: {
+          type: "static",
           api: "/api/search",
         },
       }}
