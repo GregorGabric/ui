@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "preskok/ui",
-  url: "ui-three-mu.vercel.app",
-  ogImage: "ui-three-mu.vercel.app/og.jpg",
+  url: "https://preskok-ui.vercel.app",
+  ogImage: "/opengraph-image.png",
   description: "A set of well-designed, accessible react-aria components",
   links: {
     github: "https://github.com/GregorGabric/ui",

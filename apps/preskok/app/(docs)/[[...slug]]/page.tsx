@@ -8,8 +8,8 @@ import {
 } from "fumadocs-ui/layouts/glass/page"
 import { createRelativeLink } from "fumadocs-ui/mdx"
 
+import { absoluteUrl } from "@/lib/app-url"
 import { getPageImage, getPageMarkdownUrl, source } from "@/lib/source"
-import { absoluteUrl } from "@/lib/utils"
 import { getMDXComponents } from "@/mdx-components"
 
 export function generateStaticParams() {

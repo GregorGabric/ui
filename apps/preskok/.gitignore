@@ -46,3 +46,9 @@ next-env.d.ts
 .contentlayer
 .content-collections
 .source
+
+# OG preview regeneration (scripts/og-previews.mts)
+/og-previews.lock
+/og-previews.staging-*
+/og-previews.previous-*
+/lib/og-previews.json.*.tmp
