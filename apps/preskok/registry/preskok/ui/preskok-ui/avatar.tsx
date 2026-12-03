@@ -26,7 +26,10 @@ const Avatar = ({
       data-slot="avatar"
       {...props}
       className={twMerge(
-        "outline-foreground/(--ring-opacity) inline-grid shrink-0 align-middle outline-1 -outline-offset-1 [--avatar-radius:20%] [--ring-opacity:20%] *:col-start-1 *:row-start-1",
+        // Initials sit on an opaque neutral fill (opaque so stacked avatars don't show through).
+        // Dark mode lifts the fill further from the page so its edge reads and the avatar
+        // doesn't look smaller than an image one. Images get their own hairline below.
+        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 dark:bg-[color-mix(in_oklab,var(--color-foreground)_22%,var(--color-background))] dark:text-foreground/85 [--avatar-radius:20%] *:col-start-1 *:row-start-1",
         size === "xs" && "size-5 *:size-5",
         size === "sm" && "size-6 *:size-6",
         size === "md" && "size-8 *:size-8",
@@ -40,7 +43,7 @@ const Avatar = ({
     >
       {initials && (
         <svg
-          className="font-md size-full fill-current p-[5%] text-[48px] uppercase select-none"
+          className="size-full fill-current text-[40px] font-medium uppercase select-none"
           viewBox="0 0 100 100"
           aria-hidden={alt ? undefined : "true"}
         >
@@ -60,7 +63,7 @@ const Avatar = ({
       {src && (
         // eslint-disable-next-line @next/next/no-img-element -- Keep registry output framework-agnostic.
         <img
-          className="size-full object-cover object-center"
+          className="size-full object-cover object-center outline-1 -outline-offset-1 outline-foreground/10"
           src={src}
           alt={alt}
         />
