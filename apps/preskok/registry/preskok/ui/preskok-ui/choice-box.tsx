@@ -94,14 +94,11 @@ const ChoiceBox = <T extends object>({
 const choiceBoxItemStyles = tv({
   base: [
     "group outline-hidden",
-    "[--choice-box-foreground:var(--color-primary)] [--choice-box:var(--color-primary)]/5",
-    "[--choice-box-selected-hovered:var(--color-primary)]/4",
     "rounded-lg p-(--gutter) inset-ring inset-ring-border **:data-[slot=label]:font-medium",
     "**:data-[slot=avatar]:row-span-2 **:data-[slot=avatar]:mt-0.5 **:data-[slot=avatar]:shrink-0",
     "**:data-[slot=icon]:row-span-2 **:data-[slot=icon]:h-[1.1lh] **:data-[slot=icon]:w-5 **:data-[slot=icon]:shrink-0",
     "has-data-[slot=avatar]:grid-cols-[auto_1fr_auto] has-data-[slot=icon]:grid-cols-[auto_1fr_auto]",
     "grid grid-cols-[1fr_auto] content-start items-start gap-x-[calc(var(--gutter)-(--spacing(1)))] gap-y-1",
-    "[--choice-box-active-ring:var(--color-ring)]/70 [--choice-box-ring:var(--color-ring)]/20",
     "has-[[slot=description]]:**:data-[slot=label]:font-medium",
   ],
   variants: {
@@ -110,27 +107,35 @@ const choiceBoxItemStyles = tv({
       false: "cursor-default",
     },
     isHovered: {
-      true: "group/interactive not-data-readonly:not-data-focus-visible:not-selected:inset-ring-muted-foreground/30",
+      true: "group/interactive not-data-readonly:not-selected:inset-ring-muted-foreground/30",
     },
-    isFocused: {
-      true: "invalid:ring-danger-subtle-foreground/20 ring-3 ring-(--choice-box-ring) inset-ring-(--choice-box-active-ring)",
+    // Keyboard focus only: a click selects, it shouldn't also draw a focus halo.
+    isFocusVisible: {
+      true: "outline-2 -outline-offset-2 outline-ring forced-colors:outline-[CanvasText] forced-colors:outline-dashed",
     },
     isInvalid: { true: "ring-danger-subtle-foreground/20 ring-3" },
     isOneColumn: {
       true: "col-span-full",
     },
-    isActive: {
-      true: [
-        "bg-(--choice-box) text-(--choice-box-foreground)",
-        "z-20 inset-ring-(--choice-box-active-ring) hover:bg-(--choice-box-selected-hovered)",
-        "**:data-[slot=label]:text-(--choice-box-foreground)",
-        "**:[[slot=description]]:text-(--choice-box-foreground)",
-      ],
+    // Selection is a soft neutral fill. Single-select also firms up the border; in
+    // multi-select the checkbox already marks the row, so the border stays quiet.
+    isSelected: {
+      true: "z-20 bg-foreground/4 hover:bg-foreground/6 dark:bg-foreground/6 dark:hover:bg-foreground/8 forced-colors:outline-2 forced-colors:outline-[Highlight]",
+    },
+    isMultiple: {
+      true: "",
     },
     isDisabled: {
       true: "z-10 opacity-50 **:data-[slot=label]:text-muted-foreground forced-colors:text-[GrayText] **:[[slot=description]]:text-muted-foreground/70",
     },
   },
+  compoundVariants: [
+    {
+      isSelected: true,
+      isMultiple: false,
+      className: "inset-ring-foreground/25",
+    },
+  ],
 })
 
 interface ChoiceBoxItemProps
@@ -162,8 +167,9 @@ const ChoiceBoxItem = ({
             isOneColumn: columns === 1,
             isLink: "href" in props,
             isHovered: !isReadOnly && renderProps.isHovered,
-            isFocused: !isReadOnly && renderProps.isFocused,
-            isActive: (!isReadOnly && isSelected) || isFocusVisible,
+            isFocusVisible: !isReadOnly && isFocusVisible,
+            isSelected: !isReadOnly && isSelected,
+            isMultiple: renderProps.selectionMode === "multiple",
             className,
           })
       )}
