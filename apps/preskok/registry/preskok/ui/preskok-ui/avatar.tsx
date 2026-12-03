@@ -26,7 +26,9 @@ const Avatar = ({
       data-slot="avatar"
       {...props}
       className={twMerge(
-        "outline-foreground/(--ring-opacity) inline-grid shrink-0 align-middle outline-1 -outline-offset-1 [--avatar-radius:20%] [--ring-opacity:20%] *:col-start-1 *:row-start-1",
+        // Initials sit on a neutral fill; images cover it. The hairline outline keeps light
+        // images from bleeding into a light page (and dark into dark).
+        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 outline-1 -outline-offset-1 outline-foreground/(--ring-opacity) [--avatar-radius:20%] [--ring-opacity:10%] *:col-start-1 *:row-start-1",
         size === "xs" && "size-5 *:size-5",
         size === "sm" && "size-6 *:size-6",
         size === "md" && "size-8 *:size-8",
@@ -40,7 +42,7 @@ const Avatar = ({
     >
       {initials && (
         <svg
-          className="font-md size-full fill-current p-[5%] text-[48px] uppercase select-none"
+          className="size-full fill-current text-[40px] font-medium uppercase select-none"
           viewBox="0 0 100 100"
           aria-hidden={alt ? undefined : "true"}
         >
