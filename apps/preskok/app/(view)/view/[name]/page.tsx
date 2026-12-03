@@ -3,9 +3,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { registryItemSchema, type RegistryItem } from "shadcn/schema"
 
+import { absoluteUrl } from "@/lib/app-url"
 import { siteConfig } from "@/lib/config"
 import { getRegistryComponent, getRegistryItem } from "@/lib/registry"
-import { absoluteUrl, cn } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 
 const getCachedRegistryItem = React.cache(async (name: string) => {
   return await getRegistryItem(name)

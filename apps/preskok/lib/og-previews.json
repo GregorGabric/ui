@@ -1,0 +1,487 @@
+{
+  "text/editor": {
+    "width": 544,
+    "height": 368,
+    "install": "editor"
+  },
+  "text/heading": {
+    "width": 544,
+    "height": 176,
+    "install": "heading"
+  },
+  "text/link": {
+    "width": 523,
+    "height": 72,
+    "install": "link"
+  },
+  "text/text": {
+    "width": 544,
+    "height": 360,
+    "install": "text"
+  },
+  "popups/command-menu": {
+    "width": 560,
+    "height": 660,
+    "install": "command-menu"
+  },
+  "popups/command": {
+    "width": 544,
+    "height": 321,
+    "install": "command"
+  },
+  "popups/context-menu": {
+    "width": 224,
+    "height": 402,
+    "install": "context-menu"
+  },
+  "popups/dialog": {
+    "width": 544,
+    "height": 270,
+    "install": "dialog"
+  },
+  "popups/disclosure": {
+    "width": 544,
+    "height": 280,
+    "install": "disclosure"
+  },
+  "popups/dropdown": {
+    "width": 274,
+    "height": 325,
+    "install": "dropdown"
+  },
+  "popups/menu": {
+    "width": 164,
+    "height": 285,
+    "install": "menu"
+  },
+  "popups/modal": {
+    "width": 524,
+    "height": 248,
+    "install": "modal"
+  },
+  "popups/popover": {
+    "width": 401,
+    "height": 278,
+    "install": "popover"
+  },
+  "popups/preview-trigger": {
+    "width": 409,
+    "height": 224,
+    "install": "preview-trigger"
+  },
+  "popups/sheet": {
+    "width": 378,
+    "height": 1142,
+    "install": "sheet"
+  },
+  "popups/tooltip": {
+    "width": 451,
+    "height": 182,
+    "install": "tooltip"
+  },
+  "navigation/breadcrumbs": {
+    "width": 374,
+    "height": 140,
+    "install": "breadcrumbs"
+  },
+  "navigation/navbar": {
+    "width": 784,
+    "height": 109,
+    "install": "navbar"
+  },
+  "navigation/pagination": {
+    "width": 544,
+    "height": 164,
+    "install": "pagination"
+  },
+  "navigation/sidebar": {
+    "width": 1100,
+    "height": 664,
+    "install": "sidebar"
+  },
+  "navigation/tabs": {
+    "width": 546,
+    "height": 310,
+    "install": "tabs"
+  },
+  "navigation/wizard": {
+    "width": 544,
+    "height": 764,
+    "install": "wizard"
+  },
+  "media/async-image": {
+    "width": 547,
+    "height": 1058,
+    "install": "async-image"
+  },
+  "media/avatar": {
+    "width": 276,
+    "height": 148,
+    "install": "avatar"
+  },
+  "media/preskok-icon": {
+    "width": 426,
+    "height": 168,
+    "install": "preskok-icon"
+  },
+  "layout/card": {
+    "width": 544,
+    "height": 604,
+    "install": "card"
+  },
+  "layout/container": {
+    "width": 544,
+    "height": 168,
+    "install": "container"
+  },
+  "layout/description-list": {
+    "width": 544,
+    "height": 635,
+    "install": "description-list"
+  },
+  "layout/filter-bar": {
+    "width": 544,
+    "height": 506,
+    "install": "filter-bar"
+  },
+  "layout/grid-list": {
+    "width": 544,
+    "height": 381,
+    "install": "grid-list"
+  },
+  "layout/resizable": {
+    "width": 544,
+    "height": 548,
+    "install": "resizable"
+  },
+  "layout/scroll-area": {
+    "width": 304,
+    "height": 384,
+    "install": "scroll-area"
+  },
+  "layout/separator": {
+    "width": 544,
+    "height": 418,
+    "install": "separator"
+  },
+  "layout/show-more": {
+    "width": 544,
+    "height": 228,
+    "install": "show-more"
+  },
+  "layout/table": {
+    "width": 544,
+    "height": 404,
+    "install": "table"
+  },
+  "layout/toolbar": {
+    "width": 544,
+    "height": 383,
+    "install": "toolbar"
+  },
+  "layout/tree": {
+    "width": 224,
+    "height": 244,
+    "install": "tree"
+  },
+  "forms/calendar": {
+    "width": 356,
+    "height": 360,
+    "install": "calendar"
+  },
+  "forms/checkbox": {
+    "width": 544,
+    "height": 276,
+    "install": "checkbox"
+  },
+  "forms/choice-box": {
+    "width": 752,
+    "height": 429,
+    "install": "choice-box"
+  },
+  "forms/color-area": {
+    "width": 544,
+    "height": 384,
+    "install": "color-area"
+  },
+  "forms/color-field": {
+    "width": 544,
+    "height": 411,
+    "install": "color-field"
+  },
+  "forms/color-picker": {
+    "width": 215,
+    "height": 172,
+    "install": "color-picker"
+  },
+  "forms/color-slider": {
+    "width": 544,
+    "height": 220,
+    "install": "color-slider"
+  },
+  "forms/color-swatch-picker": {
+    "width": 704,
+    "height": 116,
+    "install": "color-swatch-picker"
+  },
+  "forms/color-swatch": {
+    "width": 244,
+    "height": 88,
+    "install": "color-swatch"
+  },
+  "forms/color-thumb": {
+    "width": 280,
+    "height": 272,
+    "install": "color-thumb"
+  },
+  "forms/color-wheel": {
+    "width": 248,
+    "height": 464,
+    "install": "color-wheel"
+  },
+  "forms/combo-box": {
+    "width": 432,
+    "height": 143,
+    "install": "combo-box"
+  },
+  "forms/date-field": {
+    "width": 343,
+    "height": 207,
+    "install": "date-field"
+  },
+  "forms/date-picker": {
+    "width": 368,
+    "height": 115,
+    "install": "date-picker"
+  },
+  "forms/date-range-picker": {
+    "width": 368,
+    "height": 115,
+    "install": "date-range-picker"
+  },
+  "forms/drop-zone": {
+    "width": 544,
+    "height": 154,
+    "install": "drop-zone"
+  },
+  "forms/field": {
+    "width": 544,
+    "height": 490,
+    "install": "field"
+  },
+  "forms/file-trigger": {
+    "width": 544,
+    "height": 350,
+    "install": "file-trigger"
+  },
+  "forms/form": {
+    "width": 432,
+    "height": 401,
+    "install": "form"
+  },
+  "forms/input-otp": {
+    "width": 544,
+    "height": 88,
+    "install": "input-otp"
+  },
+  "forms/input": {
+    "width": 544,
+    "height": 92,
+    "install": "input"
+  },
+  "forms/list-box": {
+    "width": 432,
+    "height": 342,
+    "install": "list-box"
+  },
+  "forms/multi-select": {
+    "width": 496,
+    "height": 90,
+    "install": "multi-select"
+  },
+  "forms/number-field": {
+    "width": 432,
+    "height": 223,
+    "install": "number-field"
+  },
+  "forms/radio": {
+    "width": 544,
+    "height": 287,
+    "install": "radio"
+  },
+  "forms/range-calendar": {
+    "width": 544,
+    "height": 505,
+    "install": "range-calendar"
+  },
+  "forms/search-field": {
+    "width": 432,
+    "height": 201,
+    "install": "search-field"
+  },
+  "forms/select": {
+    "width": 432,
+    "height": 175,
+    "install": "select"
+  },
+  "forms/slider": {
+    "width": 496,
+    "height": 183,
+    "install": "slider"
+  },
+  "forms/switch": {
+    "width": 544,
+    "height": 236,
+    "install": "switch"
+  },
+  "forms/tag-field": {
+    "width": 544,
+    "height": 119,
+    "install": "tag-field"
+  },
+  "forms/tag-group": {
+    "width": 544,
+    "height": 128,
+    "install": "tag-group"
+  },
+  "forms/text-field": {
+    "width": 496,
+    "height": 299,
+    "install": "text-field"
+  },
+  "forms/textarea": {
+    "width": 544,
+    "height": 311,
+    "install": "textarea"
+  },
+  "forms/time-field": {
+    "width": 544,
+    "height": 298,
+    "install": "time-field"
+  },
+  "forms/token-field": {
+    "width": 544,
+    "height": 171,
+    "install": "token-field"
+  },
+  "feedback/badge": {
+    "width": 498,
+    "height": 108,
+    "install": "badge"
+  },
+  "feedback/loader": {
+    "width": 282,
+    "height": 121,
+    "install": "loader"
+  },
+  "feedback/meter": {
+    "width": 496,
+    "height": 286,
+    "install": "meter"
+  },
+  "feedback/note": {
+    "width": 544,
+    "height": 608,
+    "install": "note"
+  },
+  "feedback/progress-bar": {
+    "width": 496,
+    "height": 200,
+    "install": "progress-bar"
+  },
+  "feedback/progress-circle": {
+    "width": 388,
+    "height": 72,
+    "install": "progress-circle"
+  },
+  "feedback/progress-list": {
+    "width": 544,
+    "height": 333,
+    "install": "progress-list"
+  },
+  "feedback/skeleton": {
+    "width": 544,
+    "height": 712,
+    "install": "skeleton"
+  },
+  "feedback/toast": {
+    "width": 528,
+    "height": 74,
+    "install": "toast"
+  },
+  "charts/area-chart": {
+    "width": 544,
+    "height": 510,
+    "install": "area-chart"
+  },
+  "charts/bar-chart": {
+    "width": 544,
+    "height": 524,
+    "install": "bar-chart"
+  },
+  "charts/bar-list": {
+    "width": 496,
+    "height": 236,
+    "install": "bar-list"
+  },
+  "charts/chart": {
+    "width": 544,
+    "height": 372,
+    "install": "chart"
+  },
+  "charts/line-chart": {
+    "width": 544,
+    "height": 510,
+    "install": "line-chart"
+  },
+  "charts/pie-chart": {
+    "width": 544,
+    "height": 462,
+    "install": "pie-chart"
+  },
+  "charts/radar-chart": {
+    "width": 544,
+    "height": 614,
+    "install": "radar-chart"
+  },
+  "charts/radial-chart": {
+    "width": 544,
+    "height": 544,
+    "install": "radial-chart"
+  },
+  "charts/recharts": {
+    "width": 552,
+    "height": 398,
+    "install": "recharts-area-chart"
+  },
+  "charts/tracker": {
+    "width": 544,
+    "height": 206,
+    "install": "tracker"
+  },
+  "buttons/button-group": {
+    "width": 544,
+    "height": 498,
+    "install": "button-group"
+  },
+  "buttons/button": {
+    "width": 543,
+    "height": 396,
+    "install": "button"
+  },
+  "buttons/preskok-auth-button": {
+    "width": 544,
+    "height": 342,
+    "install": "preskok-auth-button"
+  },
+  "buttons/toggle-group": {
+    "width": 544,
+    "height": 152,
+    "install": "toggle-group"
+  },
+  "buttons/toggle": {
+    "width": 200,
+    "height": 76,
+    "install": "toggle"
+  }
+}
