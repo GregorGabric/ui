@@ -26,9 +26,9 @@ const Avatar = ({
       data-slot="avatar"
       {...props}
       className={twMerge(
-        // Initials sit on a neutral fill; images cover it. The hairline outline keeps light
-        // images from bleeding into a light page (and dark into dark).
-        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 outline-1 -outline-offset-1 outline-foreground/(--ring-opacity) [--avatar-radius:20%] [--ring-opacity:10%] *:col-start-1 *:row-start-1",
+        // Initials sit on a neutral fill, which is edge enough on its own; only images get a
+        // hairline, so a light photo doesn't bleed into a light page (or dark into dark).
+        "inline-grid shrink-0 overflow-hidden bg-secondary align-middle text-secondary-foreground/80 [--avatar-radius:20%] *:col-start-1 *:row-start-1",
         size === "xs" && "size-5 *:size-5",
         size === "sm" && "size-6 *:size-6",
         size === "md" && "size-8 *:size-8",
@@ -62,7 +62,7 @@ const Avatar = ({
       {src && (
         // eslint-disable-next-line @next/next/no-img-element -- Keep registry output framework-agnostic.
         <img
-          className="size-full object-cover object-center"
+          className="size-full object-cover object-center outline-1 -outline-offset-1 outline-foreground/10"
           src={src}
           alt={alt}
         />
