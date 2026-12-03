@@ -46,18 +46,77 @@ function isTextInputTarget(target: EventTarget | null) {
   return false
 }
 
+// The search input keeps focus; React Aria marks the highlighted item with
+// data-focused right away, while aria-activedescendant updates after a delay.
 function getActiveCommandItem() {
   return document.querySelector<HTMLElement>(
-    '[data-slot="menu-item"][aria-selected="true"]'
+    '[role="dialog"] [role="menuitem"][data-focused]'
   )
 }
 
-export function CommandMenu({ tree }: { tree: typeof source.pageTree }) {
+function hasSelectedInputText() {
+  const element = document.activeElement
+  if (!(element instanceof HTMLInputElement)) {
+    return false
+  }
+
+  return element.selectionStart !== element.selectionEnd
+}
+
+type PageNode = Extract<
+  (typeof source.pageTree)["children"][number],
+  { type: "page" }
+>
+
+export function CommandMenu({
+  tree,
+  componentNames,
+  pageTitles,
+}: {
+  tree: typeof source.pageTree
+  componentNames: string[]
+  pageTitles: Record<string, string>
+}) {
   const router = useRouter()
   const isMac = useIsMac()
   const [config] = useConfig()
   const [open, setOpen] = React.useState(false)
   const packageManager = config.packageManager || "pnpm"
+
+  const componentNameSet = new Set(componentNames)
+  const rootPages = tree.children.filter((node) => node.type === "page")
+
+  function renderPage(item: PageNode, sectionLabel: string | undefined) {
+    const componentName = item.url.split("/").pop() ?? ""
+    const isComponent = componentNameSet.has(componentName)
+    const title =
+      typeof item.name === "string" ? item.name : pageTitles[item.url]
+    const textValue = [sectionLabel, title].filter(Boolean).join(" ")
+    const payload = isComponent
+      ? getPreskokAddCommand(packageManager, componentName)
+      : ""
+
+    return (
+      <CommandMenuItem
+        key={item.url}
+        id={item.url}
+        textValue={textValue}
+        data-copy-payload={payload}
+        onAction={() => {
+          runCommand(() => router.push(item.url))
+        }}
+      >
+        {isComponent ? (
+          <div className="size-4 rounded-full border border-dashed border-muted-foreground" />
+        ) : (
+          <IconArrowRight data-slot="icon" />
+        )}
+        <CommandMenuLabel className="inline-flex items-center gap-1.5">
+          {item.name}
+        </CommandMenuLabel>
+      </CommandMenuItem>
+    )
+  }
 
   function runCommand(command: () => void) {
     setOpen(false)
@@ -86,7 +145,7 @@ export function CommandMenu({ tree }: { tree: typeof source.pageTree }) {
         return
       }
 
-      if (!open) {
+      if (!open || hasSelectedInputText()) {
         return
       }
 
@@ -95,12 +154,10 @@ export function CommandMenu({ tree }: { tree: typeof source.pageTree }) {
         return
       }
 
-      const type = activeItem.dataset.commandType
-      if (!type) {
+      const payload = activeItem.dataset.copyPayload
+      if (!payload) {
         return
       }
-
-      const payload = activeItem.dataset.copyPayload ?? ""
 
       event.preventDefault()
       setOpen(false)
@@ -139,6 +196,11 @@ export function CommandMenu({ tree }: { tree: typeof source.pageTree }) {
       >
         <CommandMenuSearch placeholder="Search documentation..." />
         <CommandMenuList className="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
+          {rootPages.length > 0 ? (
+            <CommandMenuSection label="Pages">
+              {rootPages.map((item) => renderPage(item, "Pages"))}
+            </CommandMenuSection>
+          ) : null}
           {tree.children.map((group) => {
             if (group.type !== "folder") {
               return null
@@ -149,42 +211,9 @@ export function CommandMenu({ tree }: { tree: typeof source.pageTree }) {
 
             return (
               <CommandMenuSection key={group.$id} label={sectionLabel}>
-                {group.children.map((item) => {
-                  if (item.type !== "page") {
-                    return null
-                  }
-
-                  const isComponent = item.url.includes("/components/")
-                  const itemName =
-                    typeof item.name === "string" ? item.name : item.url
-                  const textValue = [sectionLabel, itemName]
-                    .filter(Boolean)
-                    .join(" ")
-                  const componentName = item.url.split("/").pop() ?? ""
-                  const payload = isComponent
-                    ? getPreskokAddCommand(packageManager, componentName)
-                    : ""
-
-                  return (
-                    <CommandMenuItem
-                      key={item.url}
-                      id={item.url}
-                      textValue={textValue}
-                      data-command-type={isComponent ? "component" : "page"}
-                      data-copy-payload={payload}
-                      onAction={() => {
-                        runCommand(() => router.push(item.url))
-                      }}
-                    >
-                      {isComponent ? (
-                        <div className="size-4 rounded-full border border-dashed border-muted-foreground" />
-                      ) : (
-                        <IconArrowRight data-slot="icon" />
-                      )}
-                      <CommandMenuLabel>{itemName}</CommandMenuLabel>
-                    </CommandMenuItem>
-                  )
-                })}
+                {group.children.map((item) =>
+                  item.type === "page" ? renderPage(item, sectionLabel) : null
+                )}
               </CommandMenuSection>
             )
           })}
