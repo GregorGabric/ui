@@ -1262,6 +1262,24 @@ import * as React from "react"
     categories: undefined,
     meta: undefined,
   },
+  "lightbox": {
+    name: "lightbox",
+    description: "A fullscreen image viewer with zoom, swipe, captions and thumbnails",
+    type: "registry:ui",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/preskok/ui/preskok-ui/lightbox.tsx",
+      type: "registry:ui",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/ui/preskok-ui/lightbox.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "preskok-icon": {
     name: "preskok-icon",
     description: "The official Preskok brand icon component",
@@ -3254,6 +3272,42 @@ import * as React from "react"
     }],
     component: React.lazy(async () => {
       const mod = await import("@/registry/preskok/examples/recharts-bar-chart-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "lightbox-preskok-demo": {
+    name: "lightbox-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["lightbox"],
+    files: [{
+      path: "registry/preskok/examples/lightbox-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/lightbox-preskok-demo.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "lightbox-single-preskok-demo": {
+    name: "lightbox-single-preskok-demo",
+    description: "",
+    type: "registry:example",
+    registryDependencies: ["lightbox"],
+    files: [{
+      path: "registry/preskok/examples/lightbox-single-preskok-demo.tsx",
+      type: "registry:example",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/preskok/examples/lightbox-single-preskok-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || item.name
       return { default: mod.default || mod[exportName] }
     }),

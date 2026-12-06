@@ -1,4 +1,4 @@
 {
   "title": "Media",
-  "pages": ["async-image", "avatar", "carousel", "preskok-icon"]
+  "pages": ["async-image", "avatar", "carousel", "lightbox", "preskok-icon"]
 }

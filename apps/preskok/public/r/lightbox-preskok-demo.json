@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lightbox-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/lightbox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/lightbox-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Lightbox,\n  LightboxImage,\n} from \"@/components/ui/preskok-ui/lightbox\"\n\nconst photos = [\n  { id: 1015, width: 1500, height: 1000, caption: \"River valley at dusk\" },\n  { id: 1018, width: 1600, height: 1200, caption: \"Mountain ridge\" },\n  { id: 1039, width: 1500, height: 1000, caption: \"Waterfall in the forest\" },\n  { id: 1043, width: 1500, height: 1000, caption: \"Rocky coastline\" },\n]\n\nexport default function LightboxPreskokDemo() {\n  return (\n    <Lightbox>\n      <div className=\"grid w-full max-w-xl grid-cols-2 gap-3\">\n        {photos.map((photo) => (\n          <LightboxImage\n            key={photo.id}\n            src={`https://picsum.photos/id/${photo.id}/600/${Math.round((600 * photo.height) / photo.width)}`}\n            zoomSrc={`https://picsum.photos/id/${photo.id}/${photo.width}/${photo.height}`}\n            alt={photo.caption}\n            caption={photo.caption}\n            width={photo.width}\n            height={photo.height}\n            triggerClassName=\"w-full\"\n            className=\"aspect-[3/2] w-full object-cover\"\n          />\n        ))}\n      </div>\n    </Lightbox>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

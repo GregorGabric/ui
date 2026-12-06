@@ -693,6 +693,28 @@ export const examples: Registry["items"] = [
     ],
   },
   {
+    name: "lightbox-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["lightbox"],
+    files: [
+      {
+        path: "examples/lightbox-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "lightbox-single-preskok-demo",
+    type: "registry:example",
+    registryDependencies: ["lightbox"],
+    files: [
+      {
+        path: "examples/lightbox-single-preskok-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "carousel-preskok-demo",
     type: "registry:example",
     registryDependencies: ["carousel", "card"],
