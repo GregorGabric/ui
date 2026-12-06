@@ -22,6 +22,7 @@ import {
   ZoomOutIcon,
 } from "lucide-react"
 import { useLocale } from "react-aria-components/I18nProvider"
+import { flushSync } from "react-dom"
 
 interface LightboxStrings {
   viewer: string
@@ -579,7 +580,8 @@ const LightboxTrigger = ({
       itemId={id}
       aria-label={alt ? undefined : strings.openImage}
       // Settles the page order before the viewer reads it.
-      onClickCapture={registry.flush}
+      // flushSync: a scripted click() has no microtask before ramka reads it.
+      onClickCapture={() => flushSync(registry.flush)}
       data-slot="lightbox-trigger"
       className={twMerge(
         "block w-fit cursor-zoom-in rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

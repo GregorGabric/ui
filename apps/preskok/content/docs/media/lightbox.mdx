@@ -57,7 +57,7 @@ A `LightboxImage` outside a `Lightbox` opens in a viewer of its own. Without a `
 
 ## Translations
 
-Every label comes from the `messages` prop, with English defaults. `images`, `thumbnails`, `carousel`, `slide` and `openImage` (the name of an image with an empty `alt`) are only read by screen readers. The reading direction follows the React Aria `I18nProvider`. To translate a single image, wrap it in a `Lightbox` too.
+Every label comes from the `messages` prop, with English defaults. `images`, `thumbnails`, `carousel`, `slide` and `openImage` (the name of an image with an empty `alt`) are only read by screen readers. The reading direction follows the React Aria `I18nProvider`. `position` is a function, so pass `messages` from a Client Component. To translate a single image, wrap it in a `Lightbox` too.
 
 ```tsx
 <Lightbox
