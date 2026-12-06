@@ -44,7 +44,7 @@ export function Gallery({ photos }) {
 }
 ```
 
-Pass the full image's `width` and `height`. The viewer uses them to size the image before it loads, so the opening animation has the right shape.
+Pass the full image's `width` and `height`. The viewer uses them to size the image before it loads, so the opening animation has the right shape. The page image gets the same attributes, so give it the same aspect ratio or size it with a class. The thumbnail strip uses `src`, so keep `src` small and put the large file in `zoomSrc`.
 
 ## Single image
 
@@ -57,17 +57,21 @@ A `LightboxImage` outside a `Lightbox` opens in a viewer of its own. Without a `
 
 ## Translations
 
-Every label comes from the `messages` prop, with English defaults. The reading direction follows the React Aria `I18nProvider`.
+Every label comes from the `messages` prop, with English defaults. `images`, `thumbnails`, `carousel` and `slide` are only read by screen readers. The reading direction follows the React Aria `I18nProvider`. To translate a single image, wrap it in a `Lightbox` too.
 
 ```tsx
 <Lightbox
   messages={{
     viewer: "Pregledovalnik slik",
+    images: "Slike",
+    thumbnails: "Sličice",
     close: "Zapri",
     zoomIn: "Povečaj",
     zoomOut: "Pomanjšaj",
     previous: "Prejšnja slika",
     next: "Naslednja slika",
+    carousel: "vrtiljak",
+    slide: "diapozitiv",
     position: (index, total) => `${index} od ${total}`,
   }}
 >

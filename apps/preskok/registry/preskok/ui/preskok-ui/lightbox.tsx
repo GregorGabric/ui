@@ -21,7 +21,7 @@ import {
 } from "lucide-react"
 import { useLocale } from "react-aria-components/I18nProvider"
 
-interface LightboxMessages {
+interface LightboxStrings {
   viewer: string
   images: string
   thumbnails: string
@@ -35,7 +35,9 @@ interface LightboxMessages {
   position: (index: number, total: number) => string
 }
 
-const defaultMessages: LightboxMessages = {
+type LightboxMessages = Partial<LightboxStrings>
+
+const defaultMessages: LightboxStrings = {
   viewer: "Image viewer",
   images: "Images",
   thumbnails: "Image thumbnails",
@@ -51,57 +53,98 @@ const defaultMessages: LightboxMessages = {
 
 type LightboxImageAttributes = Omit<
   React.ComponentProps<"img">,
-  "children" | "src" | "alt"
+  "children" | "src" | "alt" | "ref"
 >
 
-interface LightboxEntry {
-  id: string
-  element: HTMLElement
+interface LightboxEntryData {
   src: string
+  srcSet: string | undefined
+  thumbnailSrc: string
+  thumbnailSrcSet: string | undefined
   alt: string
   width: LightboxImageAttributes["width"]
   height: LightboxImageAttributes["height"]
-  srcSet: string | undefined
   caption: React.ReactNode
+}
+
+interface LightboxEntry extends LightboxEntryData {
+  id: string
+  element: HTMLElement
 }
 
 type LightboxRegistry = ReturnType<typeof createRegistry>
 
-function createRegistry() {
-  const entries = new Set<LightboxEntry>()
-  const listeners = new Set<() => void>()
-  let snapshot: Array<LightboxEntry> | undefined
+const entryKeys = [
+  "element",
+  "src",
+  "srcSet",
+  "thumbnailSrc",
+  "thumbnailSrcSet",
+  "alt",
+  "width",
+  "height",
+  "caption",
+] as const satisfies ReadonlyArray<keyof LightboxEntry>
 
-  const notify = () => {
-    snapshot = undefined
+const isSameEntry = (a: LightboxEntry, b: LightboxEntry) =>
+  entryKeys.every((key) => a[key] === b[key])
+
+const byDocumentOrder = (a: LightboxEntry, b: LightboxEntry) =>
+  a.element.compareDocumentPosition(b.element) &
+  Node.DOCUMENT_POSITION_FOLLOWING
+    ? -1
+    : 1
+
+function createRegistry() {
+  const entries = new Map<string, LightboxEntry>()
+  const listeners = new Set<() => void>()
+  let snapshot: Array<LightboxEntry> = []
+  let isFlushScheduled = false
+
+  // Batches the updates of one commit and publishes a new list only when the
+  // order or an entry changed, so slides always follow document order.
+  const flush = () => {
+    isFlushScheduled = false
+    const next = [...entries.values()].toSorted(byDocumentOrder)
+
+    const isUnchanged =
+      next.length === snapshot.length &&
+      next.every((entry, index) => entry === snapshot[index])
+
+    if (isUnchanged) return
+    snapshot = next
+
     for (const listener of listeners) listener()
   }
 
+  const scheduleFlush = () => {
+    if (isFlushScheduled) return
+    isFlushScheduled = true
+    queueMicrotask(flush)
+  }
+
   return {
-    register: (entry: LightboxEntry) => {
-      entries.add(entry)
-      notify()
-      return () => {
-        entries.delete(entry)
-        notify()
+    set: (entry: LightboxEntry) => {
+      const current = entries.get(entry.id)
+
+      if (!current || !isSameEntry(current, entry)) {
+        entries.set(entry.id, entry)
       }
+
+      scheduleFlush()
+    },
+    remove: (id: string) => {
+      entries.delete(id)
+      scheduleFlush()
     },
     subscribe: (listener: () => void) => {
       listeners.add(listener)
+
       return () => {
         listeners.delete(listener)
       }
     },
-    // Slides follow document order, not mount order.
-    getSnapshot: (): Array<LightboxEntry> => {
-      snapshot ??= [...entries].toSorted((a, b) =>
-        a.element.compareDocumentPosition(b.element) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1
-      )
-      return snapshot
-    },
+    getSnapshot: () => snapshot,
   }
 }
 
@@ -111,7 +154,7 @@ const LightboxContext = createContext<LightboxRegistry | null>(null)
 
 interface LightboxProps {
   children: React.ReactNode
-  messages?: Partial<LightboxMessages>
+  messages?: LightboxMessages
   /** Wrap from the last image to the first. */
   loop?: boolean
   /** Fires when the viewer opens or closes. */
@@ -128,11 +171,13 @@ const Lightbox = ({
   onOpenChange,
 }: LightboxProps) => {
   const [registry] = useState(createRegistry)
+
   const entries = useSyncExternalStore(
     registry.subscribe,
     registry.getSnapshot,
     () => emptyEntries
   )
+
   const { direction } = useLocale()
   const t = { ...defaultMessages, ...messages }
   const isSingle = entries.length < 2
@@ -160,7 +205,7 @@ const Lightbox = ({
           >
             <div
               className={twJoin(
-                "absolute end-3 top-[calc(--spacing(3)+env(safe-area-inset-top,0px))] z-2 flex gap-2 max-md:group-data-zoomed/lightbox:invisible max-md:group-data-zoomed/lightbox:opacity-0",
+                "absolute end-3 top-[calc(--spacing(3)+env(safe-area-inset-top,0px))] z-2 flex gap-2",
                 chromeClass
               )}
             >
@@ -239,7 +284,7 @@ const Lightbox = ({
                   className={twJoin(
                     controlClass,
                     navClass,
-                    "start-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
+                    "start-2 md:start-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
                   )}
                 >
                   <ChevronLeftIcon aria-hidden className="rtl:-scale-x-100" />
@@ -249,7 +294,7 @@ const Lightbox = ({
                   className={twJoin(
                     controlClass,
                     navClass,
-                    "end-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
+                    "end-2 md:end-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
                   )}
                 >
                   <ChevronRightIcon aria-hidden className="rtl:-scale-x-100" />
@@ -266,7 +311,7 @@ const Lightbox = ({
               )}
             >
               <div className="flex max-w-full flex-col items-center text-center">
-                <Ramka.Caption className="pointer-events-auto max-w-full truncate text-sm/6 font-medium select-text [&_a]:underline" />
+                <Ramka.Caption className="pointer-events-auto line-clamp-2 max-w-prose text-sm/6 font-medium text-balance select-text [&_a]:underline" />
                 {!isSingle && (
                   <Ramka.Counter className="text-xs/5 text-muted-foreground tabular-nums md:sr-only">
                     {({ current, total }) => t.position(current, total)}
@@ -286,11 +331,13 @@ const Lightbox = ({
                         className="size-16 overflow-hidden rounded-md opacity-60 outline-hidden transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-active:opacity-100"
                       >
                         <img
-                          src={entry.src}
+                          src={entry.thumbnailSrc}
+                          srcSet={entry.thumbnailSrcSet}
                           alt={entry.alt}
                           width={entry.width}
                           height={entry.height}
                           sizes="4rem"
+                          loading="lazy"
                           draggable={false}
                           className="size-full object-cover"
                         />
@@ -323,7 +370,7 @@ const segmentClass = twJoin(
 )
 
 const navClass =
-  "absolute top-1/2 z-2 -translate-y-1/2 transition-[opacity,visibility] max-md:hidden"
+  "absolute top-1/2 z-2 -translate-y-1/2 transition-[opacity,visibility]"
 
 // Hidden while pulling to close; `visibility` keeps it out of the tab order.
 const chromeClass = twJoin(
@@ -369,38 +416,30 @@ const LightboxTrigger = ({
   zoomSrc,
   triggerClassName,
   className,
-  ref,
   ...props
 }: LightboxImageProps & { registry: LightboxRegistry }) => {
   const id = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const resolvedCaption = caption ?? props.title
-  const destinationSrc = zoomSrc ?? src
-  // A separate zoomSrc replaces the responsive set rather than mixing with it.
-  const destinationSrcSet = zoomSrc ? undefined : props.srcSet
 
+  // Runs after every commit: picks up prop changes and moves within the page.
   useEffect(() => {
-    if (!triggerRef.current) return () => {}
-    return registry.register({
+    if (!triggerRef.current) return
+    registry.set({
       id,
       element: triggerRef.current,
-      src: destinationSrc,
-      srcSet: destinationSrcSet,
+      src: zoomSrc ?? src,
+      // A separate zoomSrc replaces the responsive set rather than mixing with it.
+      srcSet: zoomSrc ? undefined : props.srcSet,
+      thumbnailSrc: src,
+      thumbnailSrcSet: props.srcSet,
       alt,
       width: props.width,
       height: props.height,
-      caption: resolvedCaption,
+      caption: caption ?? props.title,
     })
-  }, [
-    registry,
-    id,
-    destinationSrc,
-    destinationSrcSet,
-    alt,
-    props.width,
-    props.height,
-    resolvedCaption,
-  ])
+  })
+
+  useEffect(() => () => registry.remove(id), [registry, id])
 
   return (
     <Ramka.Trigger
@@ -418,13 +457,6 @@ const LightboxTrigger = ({
           ref={(node) => {
             imageRef(node)
             morphRef(node)
-            const cleanup = setRef(ref, node)
-            return () => {
-              imageRef(null)
-              morphRef(null)
-              if (cleanup) cleanup()
-              else setRef(ref, null)
-            }
           }}
           src={src}
           alt={alt}
@@ -435,14 +467,11 @@ const LightboxTrigger = ({
   )
 }
 
-function setRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") {
-    const cleanup = ref(node)
-    return typeof cleanup === "function" ? cleanup : undefined
-  }
-  if (ref) ref.current = node
-  return undefined
+export type {
+  LightboxImageProps,
+  LightboxMessages,
+  LightboxProps,
+  LightboxStrings,
 }
 
-export type { LightboxImageProps, LightboxMessages, LightboxProps }
 export { Lightbox, LightboxImage }
