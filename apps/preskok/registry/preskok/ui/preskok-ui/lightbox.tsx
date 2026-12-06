@@ -5,11 +5,13 @@ import {
   createContext,
   use,
   useEffect,
+  useEffectEvent,
   useId,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react"
+import { useLightboxContext } from "@ramka/react"
 import * as Ramka from "@ramka/react/lightbox"
 import { twJoin, twMerge } from "cn"
 import {
@@ -140,8 +142,9 @@ function createRegistry() {
 
       scheduleFlush()
     },
-    // Re-reads the page order now, for moves no image re-rendered for.
+    // Re-reads the page order, for moves no image re-rendered for.
     flush,
+    refresh: scheduleFlush,
     remove: (id: string) => {
       entries.delete(id)
       scheduleFlush()
@@ -215,7 +218,16 @@ const Lightbox = ({
   useEffect(() => {
     if (!handle.isOpen) return
 
-    if (entries.some((entry) => entry.id === activeRef.current.id)) return
+    const activeIndex = entries.findIndex(
+      (entry) => entry.id === activeRef.current.id
+    )
+
+    // Still on the page: remember where it is now, for a later removal.
+    if (activeIndex !== -1) {
+      activeRef.current.index = activeIndex
+
+      return
+    }
 
     const fallback =
       entries[Math.min(activeRef.current.index, entries.length - 1)]
@@ -237,17 +249,16 @@ const Lightbox = ({
         dir={direction}
         loop={loop}
         handle={handle}
-        onOpenChange={(isOpen) => {
-          if (isOpen) registry.flush()
-          onOpenChange?.(isOpen)
-        }}
-        onValueChange={(id, { index }) => {
-          activeRef.current = { id, index }
-        }}
+        onOpenChange={onOpenChange}
         // Keeps the close animation on screen after browsing past the fold.
         scrollTriggerIntoView={{ type: "onChange", behavior: "instant" }}
       >
         {children}
+        <LightboxSync
+          entries={entries}
+          registry={registry}
+          activeRef={activeRef}
+        />
         {/* Top layer: an open React Aria Modal keeps it visible and focusable. */}
         <Ramka.Portal data-react-aria-top-layer="">
           <Ramka.Backdrop
@@ -313,7 +324,8 @@ const Lightbox = ({
                     index={index}
                     itemId={entry.id}
                     caption={entry.caption}
-                    aria-roledescription={t.slide}
+                    // A tabpanel is already announced as such; only plain slides get one.
+                    aria-roledescription={hasThumbnails ? undefined : t.slide}
                     // With thumbnails the item is a tabpanel named by its thumbnail.
                     aria-label={
                       hasThumbnails
@@ -322,7 +334,11 @@ const Lightbox = ({
                     }
                   >
                     <Ramka.Zoom>
-                      <Ramka.Media className="overflow-hidden md:rounded-lg">
+                      <Ramka.Media
+                        width={entry.width}
+                        height={entry.height}
+                        className="overflow-hidden md:rounded-lg"
+                      >
                         <img
                           src={entry.src}
                           srcSet={entry.srcSet}
@@ -427,6 +443,42 @@ const Lightbox = ({
   )
 }
 
+interface LightboxSyncProps {
+  entries: Array<LightboxEntry>
+  registry: LightboxRegistry
+  activeRef: React.RefObject<{ id: string; index: number }>
+}
+
+/**
+ * Reads the viewer's state from inside `Ramka.Root`: remembers which image is
+ * open, and watches the page for moved images while the viewer covers it.
+ */
+const LightboxSync = ({ entries, registry, activeRef }: LightboxSyncProps) => {
+  const { open, activeIndex } = useLightboxContext()
+
+  const rememberActive = useEffectEvent(() => {
+    activeRef.current = {
+      id: entries[activeIndex]?.id ?? "",
+      index: activeIndex,
+    }
+  })
+
+  useEffect(() => {
+    if (open) rememberActive()
+  }, [open, activeIndex])
+
+  useEffect(() => {
+    if (!open) return () => {}
+
+    const observer = new MutationObserver(registry.refresh)
+    observer.observe(document.body, { childList: true, subtree: true })
+
+    return () => observer.disconnect()
+  }, [open, registry])
+
+  return null
+}
+
 const controlClass = twJoin(
   "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-xs outline-hidden backdrop-blur-xl backdrop-saturate-150",
   "transition-[background-color,scale,opacity] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-96",
@@ -521,6 +573,8 @@ const LightboxTrigger = ({
       ref={triggerRef}
       itemId={id}
       aria-label={alt ? undefined : strings.openImage}
+      // Settles the page order before the viewer reads it.
+      onClickCapture={registry.flush}
       data-slot="lightbox-trigger"
       className={twMerge(
         "block w-fit cursor-zoom-in rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
