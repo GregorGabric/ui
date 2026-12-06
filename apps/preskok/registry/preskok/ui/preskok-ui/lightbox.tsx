@@ -32,6 +32,8 @@ interface LightboxStrings {
   next: string
   carousel: string
   slide: string
+  /** Names an image that has an empty `alt`. */
+  openImage: string
   position: (index: number, total: number) => string
 }
 
@@ -48,12 +50,13 @@ const defaultMessages: LightboxStrings = {
   next: "Next image",
   carousel: "carousel",
   slide: "slide",
+  openImage: "Open image",
   position: (index, total) => `${index} of ${total}`,
 }
 
 type LightboxImageAttributes = Omit<
   React.ComponentProps<"img">,
-  "children" | "src" | "alt" | "ref"
+  "children" | "src" | "alt" | "ref" | "width" | "height"
 >
 
 interface LightboxEntryData {
@@ -62,9 +65,11 @@ interface LightboxEntryData {
   thumbnailSrc: string
   thumbnailSrcSet: string | undefined
   alt: string
-  width: LightboxImageAttributes["width"]
-  height: LightboxImageAttributes["height"]
+  width: number
+  height: number
   caption: React.ReactNode
+  referrerPolicy: React.HTMLAttributeReferrerPolicy | undefined
+  crossOrigin: React.ComponentProps<"img">["crossOrigin"]
 }
 
 interface LightboxEntry extends LightboxEntryData {
@@ -84,6 +89,8 @@ const entryKeys = [
   "width",
   "height",
   "caption",
+  "referrerPolicy",
+  "crossOrigin",
 ] as const satisfies ReadonlyArray<keyof LightboxEntry>
 
 const isSameEntry = (a: LightboxEntry, b: LightboxEntry) =>
@@ -133,6 +140,8 @@ function createRegistry() {
 
       scheduleFlush()
     },
+    // Re-reads the page order now, for moves no image re-rendered for.
+    flush,
     remove: (id: string) => {
       entries.delete(id)
       scheduleFlush()
@@ -150,7 +159,28 @@ function createRegistry() {
 
 const emptyEntries: Array<LightboxEntry> = []
 
-const LightboxContext = createContext<LightboxRegistry | null>(null)
+interface LightboxContextValue {
+  registry: LightboxRegistry
+  strings: LightboxStrings
+}
+
+const LightboxContext = createContext<LightboxContextValue | null>(null)
+
+const desktopQuery = "(min-width: 48rem)"
+
+const subscribeToDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(desktopQuery)
+  query.addEventListener("change", onChange)
+
+  return () => query.removeEventListener("change", onChange)
+}
+
+const useIsDesktop = () =>
+  useSyncExternalStore(
+    subscribeToDesktop,
+    () => window.matchMedia(desktopQuery).matches,
+    () => false
+  )
 
 interface LightboxProps {
   children: React.ReactNode
@@ -178,13 +208,45 @@ const Lightbox = ({
     () => emptyEntries
   )
 
+  const [handle] = useState(() => Ramka.createHandle())
+  const activeRef = useRef({ id: "", index: 0 })
+
+  // The open image left the page: show its neighbour, or close when none is left.
+  useEffect(() => {
+    if (!handle.isOpen) return
+
+    if (entries.some((entry) => entry.id === activeRef.current.id)) return
+
+    const fallback =
+      entries[Math.min(activeRef.current.index, entries.length - 1)]
+
+    if (fallback) handle.goTo(fallback.id)
+    else handle.close()
+  }, [entries, handle])
+
   const { direction } = useLocale()
+  const isDesktop = useIsDesktop()
   const t = { ...defaultMessages, ...messages }
   const isSingle = entries.length < 2
+  // Phones have no thumbnail strip, so slides carry their own position label.
+  const hasThumbnails = !isSingle && isDesktop
 
   return (
-    <LightboxContext value={registry}>
-      <Ramka.Root dir={direction} loop={loop} onOpenChange={onOpenChange}>
+    <LightboxContext value={{ registry, strings: t }}>
+      <Ramka.Root
+        dir={direction}
+        loop={loop}
+        handle={handle}
+        onOpenChange={(isOpen) => {
+          if (isOpen) registry.flush()
+          onOpenChange?.(isOpen)
+        }}
+        onValueChange={(id, { index }) => {
+          activeRef.current = { id, index }
+        }}
+        // Keeps the close animation on screen after browsing past the fold.
+        scrollTriggerIntoView={{ type: "onChange", behavior: "instant" }}
+      >
         {children}
         {/* Top layer: an open React Aria Modal keeps it visible and focusable. */}
         <Ramka.Portal data-react-aria-top-layer="">
@@ -241,7 +303,7 @@ const Lightbox = ({
                 <Ramka.Slide
                   key={entry.id}
                   className={twJoin(
-                    "h-full min-w-full flex-[0_0_100%] pt-[calc(--spacing(16)+env(safe-area-inset-top,0px))] pb-[calc(--spacing(16)+env(safe-area-inset-bottom,0px))] md:px-16 md:pt-[calc(--spacing(18)+env(safe-area-inset-top,0px))]",
+                    "h-full min-w-full flex-[0_0_100%] pt-[calc(--spacing(16)+env(safe-area-inset-top,0px))] pb-[calc(--spacing(24)+env(safe-area-inset-bottom,0px))] md:px-16 md:pt-[calc(--spacing(18)+env(safe-area-inset-top,0px))]",
                     isSingle
                       ? "md:pb-[calc(--spacing(18)+env(safe-area-inset-bottom,0px))]"
                       : "md:pb-[calc(--spacing(36)+env(safe-area-inset-bottom,0px))]"
@@ -254,9 +316,9 @@ const Lightbox = ({
                     aria-roledescription={t.slide}
                     // With thumbnails the item is a tabpanel named by its thumbnail.
                     aria-label={
-                      isSingle
-                        ? t.position(index + 1, entries.length)
-                        : undefined
+                      hasThumbnails
+                        ? undefined
+                        : t.position(index + 1, entries.length)
                     }
                   >
                     <Ramka.Zoom>
@@ -267,6 +329,8 @@ const Lightbox = ({
                           alt={entry.alt}
                           width={entry.width}
                           height={entry.height}
+                          referrerPolicy={entry.referrerPolicy}
+                          crossOrigin={entry.crossOrigin}
                           sizes="100vw"
                           draggable={false}
                           className="select-none"
@@ -319,8 +383,8 @@ const Lightbox = ({
                   </Ramka.Counter>
                 )}
               </div>
-              {!isSingle && (
-                <Ramka.ThumbnailStrip className="pointer-events-auto relative w-full mask-x-from-90% py-1.5 max-md:hidden">
+              {hasThumbnails && (
+                <Ramka.ThumbnailStrip className="pointer-events-auto relative w-full mask-x-from-90% py-1.5">
                   <Ramka.ThumbnailStripTrack
                     aria-label={t.thumbnails}
                     className="flex w-max items-center gap-2.5"
@@ -334,9 +398,13 @@ const Lightbox = ({
                         <img
                           src={entry.thumbnailSrc}
                           srcSet={entry.thumbnailSrcSet}
-                          alt={entry.alt}
+                          alt={
+                            entry.alt || t.position(index + 1, entries.length)
+                          }
                           width={entry.width}
                           height={entry.height}
+                          referrerPolicy={entry.referrerPolicy}
+                          crossOrigin={entry.crossOrigin}
                           sizes="4rem"
                           loading="lazy"
                           draggable={false}
@@ -387,6 +455,10 @@ interface LightboxImageProps extends LightboxImageAttributes {
   caption?: React.ReactNode
   /** A larger image to show in the viewer. Defaults to `src`. */
   zoomSrc?: string
+  /** Pixel width of the full image. */
+  width: number
+  /** Pixel height of the full image. */
+  height: number
   /** Class names for the button that wraps the image. */
   triggerClassName?: string
 }
@@ -396,9 +468,9 @@ interface LightboxImageProps extends LightboxImageAttributes {
  * gallery; on its own it gets a viewer of its own.
  */
 const LightboxImage = (props: LightboxImageProps) => {
-  const registry = use(LightboxContext)
+  const context = use(LightboxContext)
 
-  if (!registry) {
+  if (!context) {
     return (
       <Lightbox>
         <LightboxImage {...props} />
@@ -406,11 +478,11 @@ const LightboxImage = (props: LightboxImageProps) => {
     )
   }
 
-  return <LightboxTrigger registry={registry} {...props} />
+  return <LightboxTrigger context={context} {...props} />
 }
 
 const LightboxTrigger = ({
-  registry,
+  context: { registry, strings },
   src,
   alt,
   caption,
@@ -418,7 +490,7 @@ const LightboxTrigger = ({
   triggerClassName,
   className,
   ...props
-}: LightboxImageProps & { registry: LightboxRegistry }) => {
+}: LightboxImageProps & { context: LightboxContextValue }) => {
   const id = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
 
@@ -437,6 +509,8 @@ const LightboxTrigger = ({
       width: props.width,
       height: props.height,
       caption: caption ?? props.title,
+      referrerPolicy: props.referrerPolicy,
+      crossOrigin: props.crossOrigin,
     })
   })
 
@@ -446,6 +520,7 @@ const LightboxTrigger = ({
     <Ramka.Trigger
       ref={triggerRef}
       itemId={id}
+      aria-label={alt ? undefined : strings.openImage}
       data-slot="lightbox-trigger"
       className={twMerge(
         "block w-fit cursor-zoom-in rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -458,6 +533,11 @@ const LightboxTrigger = ({
           ref={(node) => {
             imageRef(node)
             morphRef(node)
+
+            return () => {
+              imageRef(null)
+              morphRef(null)
+            }
           }}
           src={src}
           alt={alt}

@@ -44,7 +44,7 @@ export function Gallery({ photos }) {
 }
 ```
 
-Pass the full image's `width` and `height`. The viewer uses them to size the image before it loads, so the opening animation has the right shape. The page image gets the same attributes, so give it the same aspect ratio or size it with a class. The thumbnail strip uses `src`, so keep `src` small and put the large file in `zoomSrc`.
+Pass the full image's `width` and `height`. The viewer uses them to size the image before it loads, so the opening animation has the right shape. The page image gets the same attributes, so give it the same aspect ratio or size it with a class. The thumbnail strip uses `src`, so keep `src` small and put the large file in `zoomSrc`. Images appear in the viewer in DOM order, so a gallery reordered only through CSS (`order`, grid placement) keeps its DOM order in the viewer.
 
 ## Single image
 
@@ -57,7 +57,7 @@ A `LightboxImage` outside a `Lightbox` opens in a viewer of its own. Without a `
 
 ## Translations
 
-Every label comes from the `messages` prop, with English defaults. `images`, `thumbnails`, `carousel` and `slide` are only read by screen readers. The reading direction follows the React Aria `I18nProvider`. To translate a single image, wrap it in a `Lightbox` too.
+Every label comes from the `messages` prop, with English defaults. `images`, `thumbnails`, `carousel`, `slide` and `openImage` (the name of an image with an empty `alt`) are only read by screen readers. The reading direction follows the React Aria `I18nProvider`. To translate a single image, wrap it in a `Lightbox` too.
 
 ```tsx
 <Lightbox
@@ -72,6 +72,7 @@ Every label comes from the `messages` prop, with English defaults. `images`, `th
     next: "Naslednja slika",
     carousel: "vrtiljak",
     slide: "diapozitiv",
+    openImage: "Odpri sliko",
     position: (index, total) => `${index} od ${total}`,
   }}
 >
