@@ -1,0 +1,83 @@
+---
+title: Lightbox
+description: Open images in a fullscreen viewer with zoom, swipe, captions and thumbnails.
+---
+
+import { ComponentPreview } from "@/components/component-preview"
+
+<ComponentPreview
+  name="lightbox-preskok-demo"
+  description="A gallery of four images that open in one viewer."
+/>
+
+Every `LightboxImage` inside a `Lightbox` opens in the same viewer, in page order. Browse with the arrow keys, the buttons, a swipe or the thumbnails. Zoom with a double click, a pinch or the `+`/`-` keys, and swipe down to close on touch screens.
+
+Built on [ramka](https://ramka.dev).
+
+## Installation
+
+```bash
+npx shadcn@latest add @preskok/lightbox
+```
+
+## Usage
+
+```tsx
+import { Lightbox, LightboxImage } from "@/components/ui/preskok-ui/lightbox"
+
+export function Gallery({ photos }) {
+  return (
+    <Lightbox>
+      {photos.map((photo) => (
+        <LightboxImage
+          key={photo.id}
+          src={photo.thumbnail}
+          zoomSrc={photo.full}
+          alt={photo.alt}
+          caption={photo.caption}
+          width={photo.width}
+          height={photo.height}
+        />
+      ))}
+    </Lightbox>
+  )
+}
+```
+
+Pass the full image's `width` and `height`. The viewer uses them to size the image before it loads, so the opening animation has the right shape.
+
+## Single image
+
+A `LightboxImage` outside a `Lightbox` opens in a viewer of its own. Without a `caption`, the `title` is shown.
+
+<ComponentPreview
+  name="lightbox-single-preskok-demo"
+  description="One image that opens in its own viewer."
+/>
+
+## Translations
+
+Every label comes from the `messages` prop, with English defaults. The reading direction follows the React Aria `I18nProvider`.
+
+```tsx
+<Lightbox
+  messages={{
+    viewer: "Pregledovalnik slik",
+    close: "Zapri",
+    zoomIn: "Povečaj",
+    zoomOut: "Pomanjšaj",
+    previous: "Prejšnja slika",
+    next: "Naslednja slika",
+    position: (index, total) => `${index} od ${total}`,
+  }}
+>
+  …
+</Lightbox>
+```
+
+## Props
+
+| Component       | Key Props                                                                              |
+| --------------- | -------------------------------------------------------------------------------------- |
+| `Lightbox`      | `messages`, `loop`, `onOpenChange`                                                     |
+| `LightboxImage` | `src`, `alt`, `width`, `height`, `zoomSrc`, `caption`, `triggerClassName`, `img` props |

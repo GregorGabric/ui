@@ -1,0 +1,448 @@
+"use client"
+
+import type React from "react"
+import {
+  createContext,
+  use,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+import * as Ramka from "@ramka/react/lightbox"
+import { twJoin, twMerge } from "cn"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  XIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from "lucide-react"
+import { useLocale } from "react-aria-components/I18nProvider"
+
+interface LightboxMessages {
+  viewer: string
+  images: string
+  thumbnails: string
+  close: string
+  zoomIn: string
+  zoomOut: string
+  previous: string
+  next: string
+  carousel: string
+  slide: string
+  position: (index: number, total: number) => string
+}
+
+const defaultMessages: LightboxMessages = {
+  viewer: "Image viewer",
+  images: "Images",
+  thumbnails: "Image thumbnails",
+  close: "Close",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  previous: "Previous image",
+  next: "Next image",
+  carousel: "carousel",
+  slide: "slide",
+  position: (index, total) => `${index} of ${total}`,
+}
+
+type LightboxImageAttributes = Omit<
+  React.ComponentProps<"img">,
+  "children" | "src" | "alt"
+>
+
+interface LightboxEntry {
+  id: string
+  element: HTMLElement
+  src: string
+  alt: string
+  width: LightboxImageAttributes["width"]
+  height: LightboxImageAttributes["height"]
+  srcSet: string | undefined
+  caption: React.ReactNode
+}
+
+type LightboxRegistry = ReturnType<typeof createRegistry>
+
+function createRegistry() {
+  const entries = new Set<LightboxEntry>()
+  const listeners = new Set<() => void>()
+  let snapshot: Array<LightboxEntry> | undefined
+
+  const notify = () => {
+    snapshot = undefined
+    for (const listener of listeners) listener()
+  }
+
+  return {
+    register: (entry: LightboxEntry) => {
+      entries.add(entry)
+      notify()
+      return () => {
+        entries.delete(entry)
+        notify()
+      }
+    },
+    subscribe: (listener: () => void) => {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+    // Slides follow document order, not mount order.
+    getSnapshot: (): Array<LightboxEntry> => {
+      snapshot ??= [...entries].toSorted((a, b) =>
+        a.element.compareDocumentPosition(b.element) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+          ? -1
+          : 1
+      )
+      return snapshot
+    },
+  }
+}
+
+const emptyEntries: Array<LightboxEntry> = []
+
+const LightboxContext = createContext<LightboxRegistry | null>(null)
+
+interface LightboxProps {
+  children: React.ReactNode
+  messages?: Partial<LightboxMessages>
+  /** Wrap from the last image to the first. */
+  loop?: boolean
+  /** Fires when the viewer opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void
+}
+
+/**
+ * Collects every `LightboxImage` inside it into one viewer, in page order.
+ */
+const Lightbox = ({
+  children,
+  messages,
+  loop = false,
+  onOpenChange,
+}: LightboxProps) => {
+  const [registry] = useState(createRegistry)
+  const entries = useSyncExternalStore(
+    registry.subscribe,
+    registry.getSnapshot,
+    () => emptyEntries
+  )
+  const { direction } = useLocale()
+  const t = { ...defaultMessages, ...messages }
+  const isSingle = entries.length < 2
+
+  return (
+    <LightboxContext value={registry}>
+      <Ramka.Root dir={direction} loop={loop} onOpenChange={onOpenChange}>
+        {children}
+        <Ramka.Portal>
+          <Ramka.Backdrop
+            data-slot="lightbox-backdrop"
+            className={twJoin(
+              "fixed inset-0 z-50 bg-background opacity-0",
+              "transition-opacity duration-(--lightbox-pull-snap-duration,var(--lightbox-vt-duration,360ms)) ease-(--lightbox-pull-snap-easing,ease-out)",
+              "data-open:opacity-[calc(1-var(--lightbox-pull-progress,0)*0.6)] data-open:starting:opacity-0 data-pulling:transition-none"
+            )}
+          />
+          <Ramka.Content
+            data-slot="lightbox-content"
+            aria-label={t.viewer}
+            className={twJoin(
+              "group/lightbox fixed inset-0 z-50 flex flex-col overscroll-contain text-foreground opacity-0 outline-hidden",
+              "transition-opacity duration-(--lightbox-vt-duration,360ms) data-open:opacity-100 data-open:starting:opacity-0"
+            )}
+          >
+            <div
+              className={twJoin(
+                "absolute end-3 top-[calc(--spacing(3)+env(safe-area-inset-top,0px))] z-2 flex gap-2 max-md:group-data-zoomed/lightbox:invisible max-md:group-data-zoomed/lightbox:opacity-0",
+                chromeClass
+              )}
+            >
+              <div
+                className={twJoin(
+                  controlClass,
+                  "w-auto overflow-hidden active:scale-100 max-md:hidden"
+                )}
+              >
+                <Ramka.ZoomOut aria-label={t.zoomOut} className={segmentClass}>
+                  <ZoomOutIcon aria-hidden />
+                </Ramka.ZoomOut>
+                <span
+                  aria-hidden
+                  className="my-2.5 w-px self-stretch bg-border"
+                />
+                <Ramka.ZoomIn aria-label={t.zoomIn} className={segmentClass}>
+                  <ZoomInIcon aria-hidden />
+                </Ramka.ZoomIn>
+              </div>
+              <Ramka.Close aria-label={t.close} className={controlClass}>
+                <XIcon aria-hidden />
+              </Ramka.Close>
+            </div>
+
+            <Ramka.Slides
+              aria-label={t.images}
+              aria-roledescription={t.carousel}
+              className="flex-1 [scrollbar-width:none] gap-5 md:gap-0"
+            >
+              {entries.map((entry, index) => (
+                <Ramka.Slide
+                  key={entry.id}
+                  className={twJoin(
+                    "h-full min-w-full flex-[0_0_100%] pt-[calc(--spacing(16)+env(safe-area-inset-top,0px))] pb-[calc(--spacing(16)+env(safe-area-inset-bottom,0px))] md:px-16 md:pt-[calc(--spacing(18)+env(safe-area-inset-top,0px))]",
+                    isSingle
+                      ? "md:pb-[calc(--spacing(18)+env(safe-area-inset-bottom,0px))]"
+                      : "md:pb-[calc(--spacing(36)+env(safe-area-inset-bottom,0px))]"
+                  )}
+                >
+                  <Ramka.Item
+                    index={index}
+                    itemId={entry.id}
+                    caption={entry.caption}
+                    aria-roledescription={t.slide}
+                    // With thumbnails the item is a tabpanel named by its thumbnail.
+                    aria-label={
+                      isSingle
+                        ? t.position(index + 1, entries.length)
+                        : undefined
+                    }
+                  >
+                    <Ramka.Zoom>
+                      <Ramka.Media className="overflow-hidden md:rounded-lg">
+                        <img
+                          src={entry.src}
+                          srcSet={entry.srcSet}
+                          alt={entry.alt}
+                          width={entry.width}
+                          height={entry.height}
+                          sizes="100vw"
+                          draggable={false}
+                          className="select-none"
+                        />
+                      </Ramka.Media>
+                    </Ramka.Zoom>
+                  </Ramka.Item>
+                </Ramka.Slide>
+              ))}
+            </Ramka.Slides>
+
+            {!isSingle && (
+              <>
+                <Ramka.Previous
+                  aria-label={t.previous}
+                  className={twJoin(
+                    controlClass,
+                    navClass,
+                    "start-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
+                  )}
+                >
+                  <ChevronLeftIcon aria-hidden className="rtl:-scale-x-100" />
+                </Ramka.Previous>
+                <Ramka.Next
+                  aria-label={t.next}
+                  className={twJoin(
+                    controlClass,
+                    navClass,
+                    "end-3 group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0"
+                  )}
+                >
+                  <ChevronRightIcon aria-hidden className="rtl:-scale-x-100" />
+                </Ramka.Next>
+              </>
+            )}
+
+            <div
+              className={twJoin(
+                "pointer-events-none absolute inset-x-0 bottom-0 z-1 flex flex-col items-center gap-3 px-3 pb-[calc(--spacing(4)+env(safe-area-inset-bottom,0px))] group-data-zoomed/lightbox:invisible group-data-zoomed/lightbox:opacity-0",
+                isSingle &&
+                  "min-h-[calc(--spacing(16)+env(safe-area-inset-bottom,0px))] justify-center",
+                chromeClass
+              )}
+            >
+              <div className="flex max-w-full flex-col items-center text-center">
+                <Ramka.Caption className="pointer-events-auto max-w-full truncate text-sm/6 font-medium select-text [&_a]:underline" />
+                {!isSingle && (
+                  <Ramka.Counter className="text-xs/5 text-muted-foreground tabular-nums md:sr-only">
+                    {({ current, total }) => t.position(current, total)}
+                  </Ramka.Counter>
+                )}
+              </div>
+              {!isSingle && (
+                <Ramka.ThumbnailStrip className="pointer-events-auto relative w-full mask-x-from-90% py-1.5 max-md:hidden">
+                  <Ramka.ThumbnailStripTrack
+                    aria-label={t.thumbnails}
+                    className="flex w-max items-center gap-2.5"
+                  >
+                    {entries.map((entry, index) => (
+                      <Ramka.Thumbnail
+                        key={entry.id}
+                        index={index}
+                        className="size-16 overflow-hidden rounded-md opacity-60 outline-hidden transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-active:opacity-100"
+                      >
+                        <img
+                          src={entry.src}
+                          alt={entry.alt}
+                          width={entry.width}
+                          height={entry.height}
+                          sizes="4rem"
+                          draggable={false}
+                          className="size-full object-cover"
+                        />
+                      </Ramka.Thumbnail>
+                    ))}
+                  </Ramka.ThumbnailStripTrack>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-1/2 left-1/2 size-19 -translate-1/2 rounded-[calc(var(--radius-md)+3px)] border-2 border-foreground"
+                  />
+                </Ramka.ThumbnailStrip>
+              )}
+            </div>
+          </Ramka.Content>
+        </Ramka.Portal>
+      </Ramka.Root>
+    </LightboxContext>
+  )
+}
+
+const controlClass = twJoin(
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-xs outline-hidden backdrop-blur-xl backdrop-saturate-150",
+  "transition-[background-color,scale,opacity] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-96",
+  "data-disabled:pointer-events-none data-disabled:opacity-30 [&_svg]:size-4"
+)
+
+const segmentClass = twJoin(
+  "inline-flex w-9 items-center justify-center self-stretch outline-hidden transition-colors hover:bg-accent focus-visible:inset-ring-2 focus-visible:inset-ring-ring",
+  "data-disabled:pointer-events-none data-disabled:opacity-30 [&_svg]:size-4"
+)
+
+const navClass =
+  "absolute top-1/2 z-2 -translate-y-1/2 transition-[opacity,visibility] max-md:hidden"
+
+// Hidden while pulling to close; `visibility` keeps it out of the tab order.
+const chromeClass = twJoin(
+  "visible opacity-100 [transition:opacity_200ms,visibility_0s_linear_0s] starting:opacity-0",
+  "group-data-pulling/lightbox:invisible group-data-pulling/lightbox:opacity-0 group-data-pulling/lightbox:[transition:opacity_200ms,visibility_0s_linear_200ms]",
+  "group-data-pull-dismissing/lightbox:invisible group-data-pull-dismissing/lightbox:opacity-0 group-data-pull-dismissing/lightbox:transition-none"
+)
+
+interface LightboxImageProps extends LightboxImageAttributes {
+  src: string
+  alt: string
+  /** Shown under the image in the viewer. Defaults to `title`. */
+  caption?: React.ReactNode
+  /** A larger image to show in the viewer. Defaults to `src`. */
+  zoomSrc?: string
+  /** Class names for the button that wraps the image. */
+  triggerClassName?: string
+}
+
+/**
+ * An image that opens in the viewer. Inside a `Lightbox` it joins that
+ * gallery; on its own it gets a viewer of its own.
+ */
+const LightboxImage = (props: LightboxImageProps) => {
+  const registry = use(LightboxContext)
+
+  if (!registry) {
+    return (
+      <Lightbox>
+        <LightboxImage {...props} />
+      </Lightbox>
+    )
+  }
+
+  return <LightboxTrigger registry={registry} {...props} />
+}
+
+const LightboxTrigger = ({
+  registry,
+  src,
+  alt,
+  caption,
+  zoomSrc,
+  triggerClassName,
+  className,
+  ref,
+  ...props
+}: LightboxImageProps & { registry: LightboxRegistry }) => {
+  const id = useId()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const resolvedCaption = caption ?? props.title
+  const destinationSrc = zoomSrc ?? src
+  // A separate zoomSrc replaces the responsive set rather than mixing with it.
+  const destinationSrcSet = zoomSrc ? undefined : props.srcSet
+
+  useEffect(() => {
+    if (!triggerRef.current) return () => {}
+    return registry.register({
+      id,
+      element: triggerRef.current,
+      src: destinationSrc,
+      srcSet: destinationSrcSet,
+      alt,
+      width: props.width,
+      height: props.height,
+      caption: resolvedCaption,
+    })
+  }, [
+    registry,
+    id,
+    destinationSrc,
+    destinationSrcSet,
+    alt,
+    props.width,
+    props.height,
+    resolvedCaption,
+  ])
+
+  return (
+    <Ramka.Trigger
+      ref={triggerRef}
+      itemId={id}
+      data-slot="lightbox-trigger"
+      className={twMerge(
+        "block w-fit cursor-zoom-in rounded-lg outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        triggerClassName
+      )}
+    >
+      {({ imageRef, morphRef }) => (
+        <img
+          {...props}
+          ref={(node) => {
+            imageRef(node)
+            morphRef(node)
+            const cleanup = setRef(ref, node)
+            return () => {
+              imageRef(null)
+              morphRef(null)
+              if (cleanup) cleanup()
+              else setRef(ref, null)
+            }
+          }}
+          src={src}
+          alt={alt}
+          className={twMerge("rounded-lg", className)}
+        />
+      )}
+    </Ramka.Trigger>
+  )
+}
+
+function setRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
+  if (typeof ref === "function") {
+    const cleanup = ref(node)
+    return typeof cleanup === "function" ? cleanup : undefined
+  }
+  if (ref) ref.current = node
+  return undefined
+}
+
+export type { LightboxImageProps, LightboxMessages, LightboxProps }
+export { Lightbox, LightboxImage }

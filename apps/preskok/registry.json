@@ -1591,6 +1591,23 @@
       "type": "registry:ui"
     },
     {
+      "name": "lightbox",
+      "description": "A fullscreen image viewer with zoom, swipe, captions and thumbnails",
+      "dependencies": [
+        "@ramka/react@0.1.1",
+        "lucide-react",
+        "react-aria-components",
+        "cn@^0.2.4"
+      ],
+      "files": [
+        {
+          "path": "registry/preskok/ui/preskok-ui/lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "preskok-icon",
       "description": "The official Preskok brand icon component",
       "files": [
@@ -3437,6 +3454,32 @@
       "files": [
         {
           "path": "registry/preskok/examples/recharts-bar-chart-preskok-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "lightbox-preskok-demo",
+      "registryDependencies": [
+        "https://ui-three-mu.vercel.app/r/lightbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/preskok/examples/lightbox-preskok-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "type": "registry:example"
+    },
+    {
+      "name": "lightbox-single-preskok-demo",
+      "registryDependencies": [
+        "https://ui-three-mu.vercel.app/r/lightbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/preskok/examples/lightbox-single-preskok-demo.tsx",
           "type": "registry:example"
         }
       ],

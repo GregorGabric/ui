@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lightbox-single-preskok-demo",
+  "registryDependencies": [
+    "https://ui-three-mu.vercel.app/r/lightbox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/preskok/examples/lightbox-single-preskok-demo.tsx",
+      "content": "\"use client\"\n\nimport { LightboxImage } from \"@/components/ui/preskok-ui/lightbox\"\n\nexport default function LightboxSinglePreskokDemo() {\n  return (\n    <LightboxImage\n      src=\"https://picsum.photos/id/1050/600/400\"\n      zoomSrc=\"https://picsum.photos/id/1050/1500/1000\"\n      alt=\"Mountain lake under clouds\"\n      title=\"Mountain lake under clouds\"\n      width={1500}\n      height={1000}\n      className=\"w-full max-w-sm\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

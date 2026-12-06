@@ -1081,6 +1081,24 @@ export const preskokUi: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "lightbox",
+    type: "registry:ui",
+    description:
+      "A fullscreen image viewer with zoom, swipe, captions and thumbnails",
+    dependencies: [
+      "@ramka/react@0.1.1",
+      "lucide-react",
+      "react-aria-components",
+      "cn@^0.2.4",
+    ],
+    files: [
+      {
+        path: "ui/preskok-ui/lightbox.tsx",
+        type: "registry:ui",
+      },
+    ],
+  },
 
   // ===== MEDIA & BRAND COMPONENTS =====
   {
