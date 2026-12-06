@@ -186,7 +186,8 @@ const Lightbox = ({
     <LightboxContext value={registry}>
       <Ramka.Root dir={direction} loop={loop} onOpenChange={onOpenChange}>
         {children}
-        <Ramka.Portal>
+        {/* Top layer: an open React Aria Modal keeps it visible and focusable. */}
+        <Ramka.Portal data-react-aria-top-layer="">
           <Ramka.Backdrop
             data-slot="lightbox-backdrop"
             className={twJoin(
@@ -212,7 +213,7 @@ const Lightbox = ({
               <div
                 className={twJoin(
                   controlClass,
-                  "w-auto overflow-hidden active:scale-100 max-md:hidden"
+                  "w-auto overflow-hidden active:scale-100"
                 )}
               >
                 <Ramka.ZoomOut aria-label={t.zoomOut} className={segmentClass}>
