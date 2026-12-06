@@ -232,8 +232,10 @@ const Lightbox = ({
     const fallback =
       entries[Math.min(activeRef.current.index, entries.length - 1)]
 
-    if (fallback) handle.goTo(fallback.id)
-    else handle.close()
+    if (!fallback) return handle.close()
+
+    activeRef.current = { id: fallback.id, index: entries.indexOf(fallback) }
+    handle.goTo(fallback.id)
   }, [entries, handle])
 
   const { direction } = useLocale()
@@ -249,6 +251,9 @@ const Lightbox = ({
         dir={direction}
         loop={loop}
         handle={handle}
+        // Lets a click resolve its image before the slides mount; otherwise the
+        // last open image can win when it moved since.
+        itemIds={entries.map((entry) => entry.id)}
         onOpenChange={onOpenChange}
         // Keeps the close animation on screen after browsing past the fold.
         scrollTriggerIntoView={{ type: "onChange", behavior: "instant" }}
