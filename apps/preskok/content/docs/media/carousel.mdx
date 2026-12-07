@@ -51,3 +51,12 @@ export function CarouselDemo() {
 | `Carousel.Item`    | -                                                |
 | `Carousel.Handler` | -                                                |
 | `Carousel.Button`  | `segment` (`"previous" \| "next"`), button props |
+
+## Embla v9
+
+Carousel runs on Embla Carousel v9 (`embla-carousel-react@9.0.0-rc04`, a release candidate). `opts`, `plugins` and the API from `setApi` follow the v9 API, which renamed much of v8:
+
+- Options: `startIndex` → `startSnap`, `watchDrag` → `draggable`, `watchResize` → `resize`, `watchSlides` → `slideChanges`, `watchFocus` → `focus`.
+- Methods: `scrollTo` → `goTo`, `scrollPrev`/`scrollNext` → `goToPrev`/`goToNext`, `canScrollPrev`/`canScrollNext` → `canGoToPrev`/`canGoToNext`, `scrollSnapList` → `snapList`, `selectedScrollSnap` → `selectedSnap`.
+- Events are lowercase: `reInit` → `reinit`, `slidesInView` → `slidesinview`, `slidesChanged` → `slideschanged`, `pointerDown` → `pointerdown`.
+- Plugins must be their v9 versions (for example `embla-carousel-autoplay@9.0.0-rc04`). v9 also calls a plugin's `init` during server rendering; a custom plugin that touches the DOM should return early when `api.internalEngine().isSsr` is true, as the official plugins do.
