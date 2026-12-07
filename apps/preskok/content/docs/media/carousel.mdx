@@ -18,6 +18,8 @@ import { ComponentSource } from "@/components/component-source"
 npx shadcn@latest add @preskok/carousel
 ```
 
+This installs `embla-carousel-react@9.0.0-rc04`. If you already have a Carousel, let the command overwrite it (or merge it by hand): the old file uses the v8 API and breaks on v9. npm saves it as `^9.0.0-rc04`, which can pull in a later release candidate; pin it with `npm i -E embla-carousel-react@9.0.0-rc04` (pnpm keeps the exact version). See [Embla v9](#embla-v9) for what changed.
+
 ## Usage
 
 ```tsx
