@@ -37,7 +37,7 @@
     "cn": "^0.2.4",
     "culori": "^4.0.2",
     "d3-shape": "3.2.0",
-    "embla-carousel-react": "8.6.0",
+    "embla-carousel-react": "9.0.0-rc04",
     "fumadocs-core": "^16.14.4",
     "fumadocs-mdx": "^15.2.3",
     "fumadocs-ui": "^16.14.4",

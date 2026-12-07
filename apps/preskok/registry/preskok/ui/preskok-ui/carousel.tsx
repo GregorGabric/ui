@@ -80,10 +80,10 @@ const Carousel = ({
         return () => {}
       }
 
-      api.on("reInit", onStoreChange)
+      api.on("reinit", onStoreChange)
       api.on("select", onStoreChange)
       return () => {
-        api.off("reInit", onStoreChange)
+        api.off("reinit", onStoreChange)
         api.off("select", onStoreChange)
       }
     },
@@ -92,21 +92,21 @@ const Carousel = ({
 
   const canScrollPrev = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollPrev() ?? false,
+    () => api?.canGoToPrev() ?? false,
     () => false
   )
   const canScrollNext = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollNext() ?? false,
+    () => api?.canGoToNext() ?? false,
     () => false
   )
 
   const scrollPrev = useCallback(() => {
-    api?.scrollPrev()
+    api?.goToPrev()
   }, [api])
 
   const scrollNext = useCallback(() => {
-    api?.scrollNext()
+    api?.goToNext()
   }, [api])
 
   const handleKeyDown = useCallback(
