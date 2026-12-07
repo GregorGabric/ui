@@ -18,6 +18,8 @@ import { ComponentSource } from "@/components/component-source"
 npx shadcn@latest add @preskok/carousel
 ```
 
+This installs `embla-carousel-react@9.0.0-rc04`. If you already have a Carousel, let the command overwrite it (or merge it by hand): the old file uses the v8 API and breaks on v9. npm saves it as `^9.0.0-rc04`, which can resolve to a later release candidate or 9.x release; pin it with `npm i -E embla-carousel-react@9.0.0-rc04` (pnpm keeps the exact version). See [Embla v9](#embla-v9) for what changed.
+
 ## Usage
 
 ```tsx
@@ -51,3 +53,12 @@ export function CarouselDemo() {
 | `Carousel.Item`    | -                                                |
 | `Carousel.Handler` | -                                                |
 | `Carousel.Button`  | `segment` (`"previous" \| "next"`), button props |
+
+## Embla v9
+
+Carousel runs on Embla Carousel v9 (`embla-carousel-react@9.0.0-rc04`, a release candidate). `opts`, `plugins` and the API from `setApi` follow the v9 API, which renamed much of v8. The [v8 to v9 migration guide](https://github.com/davidjerleke/embla-carousel/discussions/1080) has the full list; the ones you are most likely to hit:
+
+- Options: `startIndex` → `startSnap`, `watchDrag` → `draggable`, `watchResize` → `resize`, `watchSlides` → `slideChanges`, `watchFocus` → `focus`. The `watch*` options no longer take callbacks; listen to the matching event (`pointerdown`, `resize`, `slideschanged`, `slidefocus`) and return `false` to cancel the default handling. Returning `false` also skips later listeners for that event, so `select` and `reinit` listeners should return nothing, or Carousel's buttons go stale.
+- Methods: `scrollTo` → `goTo`, `scrollPrev`/`scrollNext` → `goToPrev`/`goToNext`, `canScrollPrev`/`canScrollNext` → `canGoToPrev`/`canGoToNext`, `scrollSnapList` → `snapList`, `selectedScrollSnap` → `selectedSnap`.
+- Events are lowercase (`reInit` → `reinit`, `slidesInView` → `slidesinview`), and a listener's second argument is an event object (`event.type`, `event.detail`) instead of the event name. The `init` event is gone.
+- Plugins must be their v9 versions (for example `embla-carousel-autoplay@9.0.0-rc04`). v9 calls each plugin's `init` on a rootless instance during render, on the server and in the browser, and never destroys it. A custom plugin that touches the DOM should return early when `api.internalEngine().isSsr` is true, as the official plugins do.

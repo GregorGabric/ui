@@ -1072,7 +1072,12 @@ export const preskokUi: Registry["items"] = [
     name: "carousel",
     type: "registry:ui",
     description: "A carousel component with navigation and pagination",
-    dependencies: ["embla-carousel-react", "lucide-react", "cn@^0.2.4"],
+    dependencies: [
+      // Exact pin: later v9 release candidates may break. Use ^9 once v9 is stable.
+      "embla-carousel-react@9.0.0-rc04",
+      "lucide-react",
+      "cn@^0.2.4",
+    ],
     registryDependencies: ["button", "primitive"],
     files: [
       {

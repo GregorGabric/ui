@@ -25,10 +25,10 @@ type CarouselPlugin = UseCarouselParameters[1]
 type CarouselContextProps = {
   carouselRef: ReturnType<typeof useEmblaCarousel>[0]
   api: ReturnType<typeof useEmblaCarousel>[1]
-  scrollPrev: () => void
-  scrollNext: () => void
-  canScrollPrev: boolean
-  canScrollNext: boolean
+  goToPrev: () => void
+  goToNext: () => void
+  canGoToPrev: boolean
+  canGoToNext: boolean
 } & CarouselProps
 
 const CarouselContext = createContext<CarouselContextProps | null>(null)
@@ -80,46 +80,46 @@ const Carousel = ({
         return () => {}
       }
 
-      api.on("reInit", onStoreChange)
+      api.on("reinit", onStoreChange)
       api.on("select", onStoreChange)
       return () => {
-        api.off("reInit", onStoreChange)
+        api.off("reinit", onStoreChange)
         api.off("select", onStoreChange)
       }
     },
     [api]
   )
 
-  const canScrollPrev = useSyncExternalStore(
+  const canGoToPrev = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollPrev() ?? false,
+    () => api?.canGoToPrev() ?? false,
     () => false
   )
-  const canScrollNext = useSyncExternalStore(
+  const canGoToNext = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollNext() ?? false,
+    () => api?.canGoToNext() ?? false,
     () => false
   )
 
-  const scrollPrev = useCallback(() => {
-    api?.scrollPrev()
+  const goToPrev = useCallback(() => {
+    api?.goToPrev()
   }, [api])
 
-  const scrollNext = useCallback(() => {
-    api?.scrollNext()
+  const goToNext = useCallback(() => {
+    api?.goToNext()
   }, [api])
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault()
-        scrollPrev()
+        goToPrev()
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
-        scrollNext()
+        goToNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [goToPrev, goToNext]
   )
 
   useEffect(() => {
@@ -138,10 +138,10 @@ const Carousel = ({
         opts,
         orientation:
           orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
-        scrollPrev,
-        scrollNext,
-        canScrollPrev,
-        canScrollNext,
+        goToPrev,
+        goToNext,
+        canGoToPrev,
+        canGoToNext,
       }}
     >
       <div
@@ -221,11 +221,11 @@ const CarouselButton = ({
   ref,
   ...props
 }: ButtonProps & { segment: "previous" | "next" }) => {
-  const { orientation, scrollPrev, canScrollPrev, scrollNext, canScrollNext } =
+  const { orientation, goToPrev, canGoToPrev, goToNext, canGoToNext } =
     useCarousel()
   const isNext = segment === "next"
-  const canScroll = isNext ? canScrollNext : canScrollPrev
-  const scroll = isNext ? scrollNext : scrollPrev
+  const canGoTo = isNext ? canGoToNext : canGoToPrev
+  const goTo = isNext ? goToNext : goToPrev
   const Icon = isNext ? ChevronRightIcon : ChevronLeftIcon
 
   return (
@@ -240,8 +240,8 @@ const CarouselButton = ({
         [orientation === "vertical" ? "rotate-90" : "", "shrink-0"],
         className
       )}
-      isDisabled={!canScroll}
-      onPress={scroll}
+      isDisabled={!canGoTo}
+      onPress={goTo}
       {...props}
     >
       <Icon data-slot="icon" className="size-4" />
